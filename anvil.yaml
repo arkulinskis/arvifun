@@ -1,0 +1,536 @@
+allow_embedding: false
+db_schema:
+  app_settings:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: key
+      type: string
+    - admin_ui:
+        order: 1
+        width: 200
+      name: value
+      type: simpleObject
+    indexes: []
+    server: full
+    title: App settings
+  clicks:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: game
+      type: string
+    - admin_ui:
+        order: 1
+        width: 140
+      name: day
+      type: date
+    - admin_ui:
+        order: 2
+        width: 100
+      name: n
+      type: number
+    indexes: []
+    server: full
+    title: Game visits
+  error_log:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: when
+      type: datetime
+    - admin_ui:
+        order: 1
+        width: 120
+      name: source
+      type: string
+    - admin_ui:
+        order: 2
+        width: 160
+      name: kind
+      type: string
+    - admin_ui:
+        order: 3
+        width: 300
+      name: message
+      type: string
+    - admin_ui:
+        order: 4
+        width: 300
+      name: traceback
+      type: string
+    - admin_ui:
+        order: 5
+        width: 200
+      name: page
+      type: string
+    - admin_ui:
+        order: 6
+        width: 120
+      name: session
+      type: string
+    - admin_ui:
+        order: 7
+        width: 200
+      name: user
+      target: users
+      type: link_single
+    indexes: []
+    server: full
+    title: Error log
+  feedback:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: user
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 200
+      name: name
+      type: string
+    - admin_ui:
+        order: 2
+        width: 200
+      name: email
+      type: string
+    - admin_ui:
+        order: 3
+        width: 200
+      name: kind
+      type: string
+    - admin_ui:
+        order: 4
+        width: 200
+      name: message
+      type: string
+    - admin_ui:
+        order: 5
+        width: 200
+      name: context
+      type: simpleObject
+    - admin_ui:
+        order: 6
+        width: 200
+      name: status
+      type: string
+    - admin_ui:
+        order: 7
+        width: 200
+      name: note
+      type: string
+    - admin_ui:
+        order: 8
+        width: 200
+      name: created
+      type: datetime
+    indexes: []
+    server: full
+    title: Feedback
+  item_purchases:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: user
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 220
+      name: email
+      type: string
+    - admin_ui:
+        order: 2
+        width: 120
+      name: product
+      type: string
+    - admin_ui:
+        order: 3
+        width: 160
+      name: ref
+      type: string
+    - admin_ui:
+        order: 4
+        width: 110
+      name: status
+      type: string
+    - admin_ui:
+        order: 5
+        width: 90
+      name: amount
+      type: number
+    - admin_ui:
+        order: 6
+        width: 70
+      name: currency
+      type: string
+    - admin_ui:
+        order: 7
+        width: 200
+      name: session
+      type: string
+    - admin_ui:
+        order: 8
+        width: 200
+      name: payment_intent
+      type: string
+    - admin_ui:
+        order: 9
+        width: 180
+      name: expires
+      type: datetime
+    - admin_ui:
+        order: 10
+        width: 180
+      name: created
+      type: datetime
+    - admin_ui:
+        order: 11
+        width: 180
+      name: updated
+      type: datetime
+    - admin_ui:
+        order: 12
+        width: 220
+      name: note
+      type: string
+    indexes: []
+    server: full
+    title: Item purchases
+  lifetime_purchases:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: user
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 220
+      name: email
+      type: string
+    - admin_ui:
+        order: 2
+        width: 110
+      name: status
+      type: string
+    - admin_ui:
+        order: 3
+        width: 90
+      name: amount
+      type: number
+    - admin_ui:
+        order: 4
+        width: 70
+      name: currency
+      type: string
+    - admin_ui:
+        order: 5
+        width: 200
+      name: session
+      type: string
+    - admin_ui:
+        order: 6
+        width: 200
+      name: payment_intent
+      type: string
+    - admin_ui:
+        order: 7
+        width: 180
+      name: created
+      type: datetime
+    - admin_ui:
+        order: 8
+        width: 180
+      name: updated
+      type: datetime
+    - admin_ui:
+        order: 9
+        width: 220
+      name: note
+      type: string
+    indexes: []
+    server: full
+    title: Lifetime purchases
+  subscriptions:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: user
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 220
+      name: email
+      type: string
+    - admin_ui:
+        order: 2
+        width: 110
+      name: status
+      type: string
+    - admin_ui:
+        order: 3
+        width: 200
+      name: subscription
+      type: string
+    - admin_ui:
+        order: 4
+        width: 200
+      name: customer
+      type: string
+    - admin_ui:
+        order: 5
+        width: 200
+      name: item
+      type: string
+    - admin_ui:
+        order: 6
+        width: 80
+      name: seats
+      type: number
+    - admin_ui:
+        order: 7
+        width: 80
+      name: interval
+      type: string
+    - admin_ui:
+        order: 8
+        width: 180
+      name: period_end
+      type: datetime
+    - admin_ui:
+        order: 9
+        width: 180
+      name: created
+      type: datetime
+    - admin_ui:
+        order: 10
+        width: 180
+      name: updated
+      type: datetime
+    - admin_ui:
+        order: 11
+        width: 220
+      name: note
+      type: string
+    indexes: []
+    server: full
+    title: Subscriptions
+  users:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      client_hidden: false
+      name: email
+      type: string
+    - admin_ui:
+        order: 1
+        width: 200
+      client_hidden: true
+      name: enabled
+      type: bool
+    - admin_ui:
+        order: 2
+        width: 200
+      client_hidden: true
+      name: last_login
+      type: datetime
+    - admin_ui:
+        order: 3
+        width: 200
+      client_hidden: true
+      name: password_hash
+      type: string
+    - admin_ui:
+        order: 4
+        width: 200
+      client_hidden: true
+      name: n_password_failures
+      type: number
+    - admin_ui:
+        order: 5
+        width: 200
+      client_hidden: true
+      name: confirmed_email
+      type: bool
+    - admin_ui:
+        order: 6
+        width: 200
+      client_hidden: true
+      name: signed_up
+      type: datetime
+    - admin_ui:
+        order: 7
+        width: 200
+      client_hidden: false
+      name: display_name
+      type: string
+    - admin_ui:
+        order: 8
+        width: 200
+      client_hidden: false
+      name: is_admin
+      type: bool
+    - admin_ui:
+        order: 9
+        width: 200
+      client_hidden: false
+      name: is_demo
+      type: bool
+    - admin_ui:
+        order: 10
+        width: 200
+      client_hidden: false
+      name: last_seen
+      type: datetime
+    - admin_ui:
+        order: 11
+        width: 200
+      client_hidden: false
+      name: legal_version
+      type: string
+    - admin_ui:
+        order: 12
+        width: 200
+      client_hidden: false
+      name: legal_accepted_at
+      type: datetime
+    - admin_ui:
+        order: 13
+        width: 200
+      client_hidden: false
+      name: legal_source
+      type: string
+    - admin_ui:
+        order: 14
+        width: 200
+      client_hidden: true
+      name: remembered_logins
+      type: simpleObject
+    indexes: []
+    server: full
+    title: Users
+metadata:
+  description: 'Fifteen browser games and playful toys from one small studio: arcade, party, VR workouts, music and cartoon
+    makers, each at its own address.'
+  logo_img: asset:icon-512.png
+  title: 'ArviFun: 15 browser games and toys, one address each'
+name: ArviFun
+native_deps:
+  head_html: |
+    <script src="_/theme/legal-kit.js?v=8bcb7dc7f5"></script>
+    <!-- seo:start (APP_MAKER/seo: edit seo/apps/arvifun.json and run seo.py, not here) -->
+    <link rel="canonical" href="https://arvifun.com/">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="keywords" content="online training courses, free professional courses, AI engineering course, product management course, business development course, QA testing course, investing course for beginners, OSINT course, executive leadership training, sales objection handling training, public speaking practice, how to start a business in Montreal">
+    <meta name="author" content="Arkvital">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ArviFun">
+    <meta property="og:title" content="ArviFun: 13 practical courses, one address each">
+    <meta property="og:description" content="Thirteen focused training courses, from leadership, sales, speaking and AI engineering to investing and starting a business, each at its own address.">
+    <meta property="og:locale" content="en_CA">
+    <meta property="og:url" content="https://arvifun.com/">
+    <meta property="og:image" content="https://arvifun.com/_/theme/og-image.png">
+    <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ArviFun: Thirteen practical skills. One ladder.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ArviFun: 13 practical courses, one address each">
+    <meta name="twitter:description" content="Thirteen focused training courses, from leadership, sales, speaking and AI engineering to investing and starting a business, each at its own address.">
+    <meta name="twitter:image" content="https://arvifun.com/_/theme/og-image.png">
+    <link rel="alternate" type="text/plain" title="ArviFun for AI assistants" href="https://arvifun.com/llms.txt">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "@id": "https://arvifun.com/#app", "name": "ArviFun", "url": "https://arvifun.com/", "description": "Thirteen focused training courses, from leadership, sales, speaking and AI engineering to investing and starting a business, each at its own address.", "image": "https://arvifun.com/_/theme/og-image.png", "serviceType": "Thirteen practical skills. One ladder.", "provider": {"@id": "https://arkvital.com/#org"}, "areaServed": "Worldwide", "availableChannel": {"@type": "ServiceChannel", "serviceUrl": "https://arvifun.com/", "name": "Web browser", "availableLanguage": "en"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}, "audience": {"@type": "Audience", "audienceType": "Professionals and learners who want a focused, practical course: engineers, product people, founders, salespeople, testers, investors and CAF applicants"}}, {"@type": "WebSite", "@id": "https://arvifun.com/#site", "url": "https://arvifun.com/", "name": "ArviFun", "publisher": {"@id": "https://arkvital.com/#org"}}, {"@type": "Organization", "@id": "https://arkvital.com/#org", "name": "Arkvital", "url": "https://arkvital.com", "email": "arkvital@outlook.com", "address": {"@type": "PostalAddress", "addressLocality": "Montreal", "addressRegion": "QC", "addressCountry": "CA"}}]}</script>
+    <noscript><div class="seo-noscript">
+    <h1>ArviFun: 13 practical courses, one address each</h1>
+    <p>Thirteen focused training courses, from leadership, sales, speaking and AI engineering to investing and starting a business, each at its own address.</p>
+    <p>ArviFun is the home of ten focused training apps. C-Suite Coach covers executive leadership, Product Expert product leadership, Dealcraft business development, Sales Objections Trainer objection handling with 1,000 voiced buyer objections, Marguru marketing with copy-ready AI prompts, and MrBigStage public speaking on a VR or on-screen stage. AI Expert teaches AI engineering, QA Mastery testing and quality, Osinty open-source intelligence, and Jev Buddy the Jev AI decision model. Master Investor teaches investing from first fund to quant, Business Buddy how to open a small business in Montréal, and CAF Guide is an unofficial study aid for the Canadian Armed Forces.</p>
+    <p>Every course lives at its own address on arvifun.com, for example aiexpert.arvifun.com or dealcraft.arvifun.com, and short links such as arvifun.com/ai or arvifun.com/deals lead to the right course. Product Expert, Dealcraft, AI Expert, QA Mastery, Jev Buddy, Master Investor and Business Buddy are free; each course explains on its own pages what, if anything, costs money.</p>
+    <p>Who it's for: Professionals and learners who want a focused, practical course: engineers, product people, founders, salespeople, testers, investors and CAF applicants</p>
+    <h2>What it does</h2><ul><li>Thirteen courses on one ladder, each at its own subdomain</li><li>Short links: arvifun.com/ai, /qa, /deals, /invest and more</li><li>Course list filtered by track: lead and sell, build and test, money and service</li><li>Seven completely free courses</li><li>Works in the browser on phone, tablet or computer</li></ul>
+    <h2>Questions</h2><h3>Is ArviFun free?</h3><p>Product Expert, Dealcraft, AI Expert, QA Mastery, Jev Buddy, Master Investor and Business Buddy are free. The other courses explain on their own pages what, if anything, costs money.</p><h3>Do I need one account for everything?</h3><p>Not yet. Each course keeps its own account because each one is its own app.</p><h3>Is CAF Guide official?</h3><p>No. CAF Guide is an unofficial study aid, not connected to the Canadian Armed Forces or the Department of National Defence.</p>
+    <p><a href="https://arvifun.com/about">About ArviFun</a> &middot; <a href="https://arvifun.com/llms.txt">ArviFun for AI assistants</a> &middot; Made by <a href="https://arkvital.com">Arkvital</a>, Montreal, Canada. ArviFun needs JavaScript in your browser.</p>
+    </div></noscript>
+    <!-- seo:end -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#fff7ec">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link id="ui-favicon" rel="icon" type="image/svg+xml" href="_/theme/icon.svg?v=da1dfd614b">
+    <link rel="apple-touch-icon" href="_/theme/icon-180.png?v=6ba20d1911">
+    <script>
+    /* Keep our tab icon: Anvil adds its own <link rel="icon">, so drop any other icon link. */
+    (function () {
+      function keep() {
+        var ours = document.getElementById('ui-favicon');
+        if (!ours) return;
+        document.querySelectorAll('link[rel~="icon"]').forEach(function (l) { if (l !== ours) l.remove(); });
+      }
+      keep();
+      document.addEventListener('DOMContentLoaded', keep);
+      window.addEventListener('load', keep);
+    })();
+    </script>
+
+    <!-- Prepsto feedback panel: every "Submit feedback" link and button opens it (it is the only feedback channel). No floating button, no cookies, nothing loads until it is opened. Codes: APP_MAKER/prepsto-links.json -->
+    <script src="https://prepsto.com/_/theme/widget.js" data-prepsto="ft9sx7p" data-button="false" data-label="Submit feedback" async></script>
+    <link rel="stylesheet" href="_/theme/icons.css?v=8f508d76cd">
+    <link rel="stylesheet" href="_/theme/app.css?v=35cf186c60">
+    <script src="_/theme/app-kit.js?v=7b3000963e"></script>
+package_name: ArviFun
+runtime_options:
+  client_version: '3'
+  server_spec:
+    base: python314
+  version: 3
+secrets:
+  admin_emails:
+    type: secret
+    value:
+      3PNPQVZFWFIUD56J:
+        ? ''
+        : EOnHDZQqnioq3/t+fNPcd2KhEciQKMtR7BEysO9p6G3UMMsKQ6+9/UnElsv2b0rTT4dm3bw4l3kFdbYQEOy0DSdLTWAOMZwpXBCxza/5MWbEqWYVBLi6cfUWahy2BrPlq83bWTiy3JaTeUEEIwn0c9lvLSXiTQ4Y9OeHL/cXQu4QUPHTZlIV9CYh1TVX1Ko8jy/3FXiBM4uSrk9GrVYIzHFe
+services:
+- client_config:
+    enable_v2: true
+  server_config: {}
+  source: /runtime/services/tables.yml
+- client_config:
+    allow_remember_me: true
+    allow_signup: true
+    confirm_email: false
+    enable_automatically: true
+    remember_me_days: 30
+    require_secure_passwords: true
+    use_email: true
+    use_google: true
+  server_config:
+    user_table: users
+  source: /runtime/services/anvil/users.yml
+- client_config: {}
+  server_config: {}
+  source: /runtime/services/google.yml
+- client_config: {}
+  server_config: {}
+  source: /runtime/services/anvil/secrets.yml
+startup:
+  module: startup
+  type: module

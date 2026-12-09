@@ -1,0 +1,97 @@
+<anvil-form layout="ArviFun.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="page-landing af-landing">
+      <section class="lp-hero af-hero">
+        <div class="ui-wrap af-hero-in">
+          <div class="af-hero-copy">
+            <h1>Fifteen little games. <span class="af-h-accent">One toy box.</span></h1>
+            <p class="lp-lead">ArviFun is a small studio's shelf of browser games and playful toys: a 3D life sim on your real streets, a video party game, VR workouts, a piano game, music and cartoon makers, and a campfire for winding down. Every one lives at its own address, so you can go straight to the one you want.</p>
+            <div class="lp-cta">
+              <anvil-component type="Button" name="browse_button" prop:text="Browse the games" prop:role='["btn", "btn-primary", "btn-lg", "ic-arrow"]'></anvil-component>
+              <a class="ui-btn lg" href="/cityfuntime">Play City Fun Time</a>
+            </div>
+            <p class="af-hero-note">Everything runs in the browser on a phone, tablet or computer. Tap a tile to play.</p>
+          </div>
+          <nav class="af-wall" aria-label="All fifteen games">
+            <anvil-component type="RepeatingPanel" name="wall_panel" prop:item_template="ArviFun.Items.Tile" prop:role='["af-tiles"]'></anvil-component>
+          </nav>
+        </div>
+      </section>
+
+      <section class="lp-section af-addr-section">
+        <div class="ui-wrap af-addr">
+          <div>
+            <h2>Every game has its own address</h2>
+            <p>Most games live at their name in front of arvifun.com, like mafiacamp.arvifun.com or campfire.arvifun.com. Short versions work too: arvifun.com/mafia, /city or /fire send you to the right game, so they're easy to say out loud at a party.</p>
+            <h3 class="af-own-h">Six games kept their own domain</h3>
+            <ul class="af-own">
+              <li><a href="/busybun">busybun.com</a></li>
+              <li><a href="/doremiroad">doremiroad.com</a></li>
+              <li><a href="/quickybricks">quickybricks.com</a></li>
+              <li><a href="/poundfighter">poundfighter.com</a></li>
+              <li><a href="/subsudo">subsudo.com</a></li>
+              <li><a href="/toonyloony">toonyloony.com</a></li>
+            </ul>
+          </div>
+          <div class="af-addr-demo" aria-hidden="true">
+            <div class="af-addr-line"><span class="af-addr-from">arvifun.com/<b>mafia</b></span><i class="ic ic-arrow"></i><span class="af-addr-to"><b>mafiacamp</b>.arvifun.com</span></div>
+            <div class="af-addr-line"><span class="af-addr-from">arvifun.com/<b>fire</b></span><i class="ic ic-arrow"></i><span class="af-addr-to"><b>campfire</b>.arvifun.com</span></div>
+            <div class="af-addr-line"><span class="af-addr-from">arvifun.com/<b>bun</b></span><i class="ic ic-arrow"></i><span class="af-addr-to"><b>busybun</b>.com</span></div>
+            <div class="af-addr-line"><span class="af-addr-from">arvifun.com/<b>piano</b></span><i class="ic ic-arrow"></i><span class="af-addr-to"><b>doremiroad</b>.com</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lp-section af-list-section">
+        <div class="ui-wrap" anvil:name="games_wrap">
+          <div class="af-list-head">
+            <h2>The games</h2>
+            <div class="ui-seg af-shelves" role="group" aria-label="Show games for">
+              <anvil-component type="Button" name="s_all" prop:text="Everything" prop:role='["seg", "on"]'></anvil-component>
+              <anvil-component type="Button" name="s_play" prop:text="Play" prop:role='["seg"]'></anvil-component>
+              <anvil-component type="Button" name="s_party" prop:text="Party" prop:role='["seg"]'></anvil-component>
+              <anvil-component type="Button" name="s_move" prop:text="Move" prop:role='["seg"]'></anvil-component>
+              <anvil-component type="Button" name="s_make" prop:text="Make" prop:role='["seg"]'></anvil-component>
+              <anvil-component type="Button" name="s_calm" prop:text="Unwind" prop:role='["seg"]'></anvil-component>
+            </div>
+          </div>
+          <anvil-component type="Label" name="list_count" prop:role='["fine-print", "af-count"]'></anvil-component>
+          <anvil-component type="RepeatingPanel" name="game_panel" prop:item_template="ArviFun.Items.GameCard" prop:role='["af-games"]'></anvil-component>
+        </div>
+      </section>
+
+      <section class="lp-section">
+        <div class="ui-wrap af-how">
+          <h2>How it works</h2>
+          <dl class="af-how-list">
+            <div><dt>Nothing to install</dt><dd>Every game opens in the browser. The VR ones (Snackpuncher, VRtoToon) shine on a Meta Quest, and they also play on an ordinary screen.</dd></div>
+            <div><dt>Many play without an account</dt><dd>Campfire, Mafia Camp and others start straight away. Where a game keeps your progress, it asks you to sign in inside that game.</dd></div>
+            <div><dt>Some are made for kids</dt><dd>Busy Bun, QuickyBricks, PhotoHunt and ToonyLoony are made to play with a grown-up nearby. Accounts are for people 16 and over.</dd></div>
+            <div><dt>Made by one small studio</dt><dd>The same people make all fifteen, in Montréal, and read every message sent through Submit feedback.</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="lp-section">
+        <div class="ui-wrap">
+          <div class="lp-head"><h2>Questions</h2></div>
+          <div class="lp-faq">
+            <details><summary>Is it free?</summary><p>Every game opens for free in the browser. If a game sells anything extra, it says so clearly on its own pages before you pay.</p></details>
+            <details><summary>Do I need one account for everything?</summary><p>Not yet. Each game is its own app and keeps its own account, so sign up inside the game you want to play.</p></details>
+            <details><summary>Why do some games have a different domain?</summary><p>Busy Bun, Doremi Road, QuickyBricks, PoundFighter, Subsudo and ToonyLoony already had their own names on the web, so they kept them. ArviFun links to them, and the short addresses (arvifun.com/bun and friends) still work.</p></details>
+            <details><summary>Something isn't working</summary><p>Use Submit feedback at the bottom of this page, or inside the game. Every message is read.</p></details>
+          </div>
+        </div>
+      </section>
+
+      <section class="lp-section">
+        <div class="ui-wrap">
+          <div class="lp-band af-band">
+            <div><h2>Not sure what to play?</h2><p>A group of friends: Mafia Camp. A kids' birthday: PhotoHunt. A quiet evening: Campfire.</p></div>
+            <a class="ui-btn lg" href="/campfire">Light the campfire</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </anvil-block>
+</anvil-form>
