@@ -15,49 +15,49 @@ except ImportError:  # seo.py imports this file outside Anvil to render previews
 
 SEO = {
  "name": "ArviFun",
- "title": "ArviFun: 13 practical courses, one address each",
- "tagline": "Thirteen practical skills. One ladder.",
- "description": "Thirteen focused training courses, from leadership, sales, speaking and AI engineering to investing and starting a business, each at its own address.",
+ "title": "ArviFun: 15 browser games and toys, one address each",
+ "tagline": "Fifteen little games. One toy box.",
+ "description": "Fifteen browser games and playful toys from one small studio: arcade, party, VR workouts, music and cartoon makers, each at its own address.",
  "keywords": [
-  "online training courses",
-  "free professional courses",
-  "AI engineering course",
-  "product management course",
-  "business development course",
-  "QA testing course",
-  "investing course for beginners",
-  "OSINT course",
-  "executive leadership training",
-  "sales objection handling training",
-  "public speaking practice",
-  "how to start a business in Montreal"
+  "free browser games",
+  "online party game with friends",
+  "video call mafia game",
+  "VR workout game Meta Quest",
+  "piano learning game",
+  "kids photo scavenger hunt",
+  "life simulation game real map",
+  "music maker in the browser",
+  "cartoon maker for kids",
+  "visual novel maker",
+  "virtual campfire",
+  "tai chi for beginners online"
  ],
- "type": "Service",
- "category": "EducationalApplication",
- "audience": "Professionals and learners who want a focused, practical course: engineers, product people, founders, salespeople, testers, investors and CAF applicants",
+ "type": "WebSite",
+ "category": "GameApplication",
+ "audience": "Families, kids with a grown-up, friends looking for a party game, VR owners and anyone who wants something playful in the browser",
  "about": [
-  "ArviFun is the home of ten focused training apps. C-Suite Coach covers executive leadership, Product Expert product leadership, Dealcraft business development, Sales Objections Trainer objection handling with 1,000 voiced buyer objections, Marguru marketing with copy-ready AI prompts, and MrBigStage public speaking on a VR or on-screen stage. AI Expert teaches AI engineering, QA Mastery testing and quality, Osinty open-source intelligence, and Jev Buddy the Jev AI decision model. Master Investor teaches investing from first fund to quant, Business Buddy how to open a small business in Montréal, and CAF Guide is an unofficial study aid for the Canadian Armed Forces.",
-  "Every course lives at its own address on arvifun.com, for example aiexpert.arvifun.com or dealcraft.arvifun.com, and short links such as arvifun.com/ai or arvifun.com/deals lead to the right course. Product Expert, Dealcraft, AI Expert, QA Mastery, Jev Buddy, Master Investor and Business Buddy are free; each course explains on its own pages what, if anything, costs money."
+  "ArviFun is the home of fifteen browser games and playful toys from one small studio in Montréal. City Fun Time rebuilds your real neighbourhood in 3D as a life sim, Busy Bun is an arcade adventure for a little bao bun, Doremi Road is a piano-learning game and QuickyBricks is a silly game of squishy cubes for little kids. Mafia Camp is a video party game for 3 to 10 friends and PhotoHunt turns a birthday into a photo scavenger hunt. Snackpuncher is a VR punching quest, PoundFighter a micro-workout monster game and Subsudo a virtual fight club. Humbeat makes songs from your humming, ToonyLoony and VRtoToon make cartoons, ImgNovella makes visual novels, Campfire is a live campfire and Tai Chi Please is gentle morning tai chi.",
+  "Most games live at their name in front of arvifun.com, for example mafiacamp.arvifun.com or campfire.arvifun.com, and short links such as arvifun.com/mafia or arvifun.com/fire lead to the right game. Six games kept their own domain: busybun.com, doremiroad.com, quickybricks.com, poundfighter.com, subsudo.com and toonyloony.com."
  ],
  "features": [
-  "Thirteen courses on one ladder, each at its own subdomain",
-  "Short links: arvifun.com/ai, /qa, /deals, /invest and more",
-  "Course list filtered by track: lead and sell, build and test, money and service",
-  "Seven completely free courses",
-  "Works in the browser on phone, tablet or computer"
+  "Fifteen games and toys on one wall, each at its own address",
+  "Short links: arvifun.com/mafia, /city, /fire, /bun and more",
+  "Game list sorted into shelves: play, party, move, make and unwind",
+  "Links to the six games with their own domain: busybun.com, doremiroad.com, quickybricks.com, poundfighter.com, subsudo.com, toonyloony.com",
+  "Works in the browser on phone, tablet or computer; VR games also play on a Meta Quest"
  ],
  "faq": [
   [
    "Is ArviFun free?",
-   "Product Expert, Dealcraft, AI Expert, QA Mastery, Jev Buddy, Master Investor and Business Buddy are free. The other courses explain on their own pages what, if anything, costs money."
+   "Every game opens for free in the browser. If a game sells anything extra, it says so clearly on its own pages before you pay."
   ],
   [
    "Do I need one account for everything?",
-   "Not yet. Each course keeps its own account because each one is its own app."
+   "Not yet. Each game is its own app and keeps its own account."
   ],
   [
-   "Is CAF Guide official?",
-   "No. CAF Guide is an unofficial study aid, not connected to the Canadian Armed Forces or the Department of National Defence."
+   "Why do some games have a different domain?",
+   "Busy Bun, Doremi Road, QuickyBricks, PoundFighter, Subsudo and ToonyLoony already had their own names on the web, so they kept them. ArviFun links to them, and short links like arvifun.com/bun still work."
   ]
  ],
  "free": True,
@@ -65,9 +65,9 @@ SEO = {
  "updated": "2026-12-09",
  "icon": "icon-512.png",
  "colors": {
-  "bg": "#f4f1ea",
+  "bg": "#fff7ec",
   "ink": "#16181d",
-  "brand": "#24543c",
+  "brand": "#cc3c0c",
   "on": "#ffffff"
  }
 }
