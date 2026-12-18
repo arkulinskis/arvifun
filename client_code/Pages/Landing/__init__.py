@@ -1,20 +1,21 @@
 from anvil import *
 import anvil.js
+from anvil.js import window
 
 from ._anvil_designer import LandingTemplate
 from ... import catalog, state
 
 
 class Landing(LandingTemplate):
-    """#landing, the hub's front page: the wall of tiles for every app (hero), short addresses and the own domains,
-    the app list with section filters (Everything, Games, Creativity, Social; the Games section also has shelf
-    filters), how it works, FAQ. Every app link goes through the hub's redirect (/<key>), never straight to the app,
+    """#landing, the hub's front page. The hero is the Claw Machine: a 3D arcade claw machine full of toys, one per
+    app; the prize you win opens its app (engine: theme/assets/claw3d.js, window.AFClaw, started and stopped here).
+    Then the app list with section filters (Everything, Games, Creativity, Social; the Games section also has shelf
+    filters), short addresses and the own domains, how it works, FAQ. Every app link goes through the hub's redirect (/<key>), never straight to the app,
     so visits are counted and an admin can point the subdomain games at their .anvil.app addresses while a subdomain
     isn't connected yet."""
 
     def __init__(self, args=(), **properties):
         super().__init__(**properties)
-        self.wall_panel.items = catalog.items()
         self._sections = {"all": self.x_all, "games": self.x_games, "create": self.x_create, "social": self.x_social}
         self._segs = {"all": self.s_all, "play": self.s_play, "party": self.s_party, "move": self.s_move,
                       "make": self.s_make, "calm": self.s_calm}
@@ -71,6 +72,20 @@ class Landing(LandingTemplate):
     @handle("s_calm", "click")
     def s_calm_click(self, **event_args):
         self._show("games", "calm")
+
+    @handle("", "show")
+    def form_show(self, **event_args):
+        engine = getattr(window, "AFClaw", None)
+        if engine:
+            apps = [{"key": g["key"], "name": g["name"], "kind": g["kind"], "line": g["line"], "go": g["go"]}
+                    for g in catalog.items()]
+            engine.start(anvil.js.get_dom_node(self.claw), apps)
+
+    @handle("", "hide")
+    def form_hide(self, **event_args):
+        engine = getattr(window, "AFClaw", None)
+        if engine:
+            engine.stop()
 
     @handle("browse_button", "click")
     def browse_button_click(self, **event_args):

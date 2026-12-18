@@ -6,8 +6,8 @@ description: Context, workflow and recipes for ArviFun (folder arvifun), the use
 # ArviFun: working on the app
 
 **What it is:** the front door of ArviFun, the user's games brand (made 2026-12-09, cloned from the YourUpskill
-hub; not Addanapp or Arkvital branding on the page itself, only the standard footer lines). Visitors see a wall of
-twenty-seven tiles and an app list with section filters (Games 15, Creativity 8, Social 4); every link goes to `/<key>` (server route, 302) which counts the visit in
+hub; not Addanapp or Arkvital branding on the page itself, only the standard footer lines). Visitors see the Claw Machine
+(3D hero, theme/assets/claw3d.js, window.AFClaw started/stopped by Pages/Landing) and an app list with section filters (Games 15, Creativity 8, Social 4); every link goes to `/<key>` (server route, 302) which counts the visit in
 `clicks` and sends them to `https://<key>.arvifun.com/`, to the game's own domain, or (subdomain games only) to the
 .anvil.app address when Admin -> Games is set to that. Accounts exist only for the admin. The games are separate apps
 (keys in APP_MAKER/apps.json). On subdomains: cityfuntime, mafiacamp, photohunt, snackpuncher, humbeat, vrtotoon,
@@ -28,7 +28,10 @@ planfriday.com, adorablescience.com. A subdomain that isn't the key: `sub` in ca
 **What the user wants:** the "Toy box" direction: cream #fff7ec, plum ink #221a33, tangerine #c2410c (brand),
 sunshine #ffc23d (decoration only), shelf colours --s-play/party/move/make/calm on tiles and card tops (text on them
 is --c-ink), dark bg #17121f; Fredoka for headings, Nunito for UI and reading text; 16px radius, pill buttons; the
-landing's one authored moment is the tiles popping onto the wall (`af-pop`, staggered by `--i`). Subdomains use the app names
+landing hero is the Claw Machine (user's pick 2026-12-18 of three wild 3D directions; the user wants mayhem here, unlike
+YourUpskill's gentle rule): teal arcade floor, cherry-red cabinet, Rubik Mono One sign/buttons, one procedural toy per
+app key in claw3d.js kit() (a new app needs a builder there, else it falls back to a cube). Prototypes:
+Documents/CLAUDE/arvifun-directions. Subdomains use the app names
 (user's choice), short aliases are extra. Claude assumes
 details and builds; Claude deploys. Mobile-first: every page must fit 390 px. Light and dark.
 

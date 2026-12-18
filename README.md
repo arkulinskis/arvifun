@@ -14,9 +14,11 @@ RepeatingPanels). Made 2026-12-09 from the YourUpskill hub.
 ## What it does
 
 **Visitors**
-- Landing: a wall of twenty-seven tiles in shelf colours (hero; each tile shows the app's address and opens it), a
-  short-address explainer with the twelve own domains listed, the app list with section filters (Everything, Games,
-  Creativity, Social; Games also has shelf filters Play, Party, Move, Make, Unwind), how it works, FAQ.
+- Landing: the Claw Machine (hero, since 2026-12-18): a 3D arcade claw machine full of toys, one per app; click a toy
+  or steer (pad, arrow keys) and press Drop, Lucky grab or Shake machine; the prize you win opens a ticket with a Play
+  link through the hub redirect (engine theme/assets/claw3d.js, three.js r128 bundled as three.r128.min.js). Then the
+  app list with section filters (Everything, Games, Creativity, Social; Games also has shelf filters Play, Party, Move,
+  Make, Unwind), a short-address explainer with the twelve own domains listed, how it works, FAQ.
 - Short addresses: `arvifun.com/<key>` and `arvifun.com/<alias>` answer with a 302 to the game's address (server
   routes in `server_code/Redirects.py`). `arvifun.com/#<key or alias>` works too (router.py hands it to the route).
 

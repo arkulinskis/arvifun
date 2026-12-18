@@ -574,35 +574,61 @@ anvil-dropzone { display: contents; }
 .lp-faq details, .lp-band { border-radius: var(--radius); }
 .ui-brand span { font-family: var(--font-display); font-weight: 600; letter-spacing: -.01em; }
 
-/* ---- hero: copy left, the tile wall right */
-.af-hero { padding: 64px 0 56px; border-bottom: 1px solid var(--c-line); }
-.lp-hero .ui-wrap.af-hero-in { grid-template-columns: minmax(0, 1fr) minmax(0, 500px); gap: 52px; align-items: center; }
-.af-hero h1 { font: 600 clamp(2.4rem, 5.2vw, 3.9rem)/1.04 var(--font-display); letter-spacing: -.02em; margin: 0 0 20px; }
-.af-h-accent { color: var(--c-brand); display: block; }
-.af-hero .lp-lead { font-size: 1.15rem; line-height: 1.6; max-width: 36em; }
-.af-hero-note { margin: 18px 0 0; color: var(--c-muted); font-size: .98rem; }
-
-/* the wall: a tile per app in shelf colours that pop onto the shelf on first load (the one authored moment) */
-.af-wall { position: relative; }
-.anvil-role-af-tiles > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.af-tile {
-  position: relative; display: grid; align-content: space-between; gap: 6px; min-height: 84px; padding: 12px 12px 10px;
-  background: var(--s, var(--c-surface)); border-radius: var(--radius); color: var(--c-ink); text-decoration: none;
-  box-shadow: inset 0 -4px 0 rgba(34, 26, 51, .10), var(--shadow);
-  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) ease;
-  animation: af-pop var(--dur-hero) var(--ease-expo) both; animation-delay: calc(var(--i, 0) * 45ms);
-}
-.af-tile:nth-child(3n+1) { rotate: -1deg; } .af-tile:nth-child(4n+2) { rotate: .8deg; }
-@keyframes af-pop { from { opacity: 0; transform: translateY(-22px) scale(.92); } }
-.af-tile-name { font: 600 1.02rem/1.15 var(--font-display); overflow-wrap: anywhere; }
-.af-tile .anvil-label, .af-tile .anvil-label-text, .af-game-name .anvil-label-text { color: inherit; }
-.af-tile-name { color: var(--c-ink); }
-.af-tile-sub { font: 700 .74rem/1.2 var(--font-ui); color: var(--c-muted); overflow-wrap: anywhere; }
-.af-tile-sub .anvil-label, .af-tile-sub .anvil-label > .anvil-label-text, .af-tile-name .anvil-label { display: inline; }
-.af-tile:focus-visible { outline-offset: 3px; }
-@media (hover: hover) and (pointer: fine) {
-  .af-tile:hover { transform: translateY(-4px); rotate: 0deg; box-shadow: inset 0 -4px 0 rgba(34, 26, 51, .10), var(--shadow-lg); }
-}
+/* ---- hero: the Claw Machine (engine theme/assets/claw3d.js). An arcade cabinet's own colours in both themes:
+   teal arcade floor, cherry-red cabinet, sunshine trim, cream tickets. */
+.af-claw { --cl-teal: #12b5a5; --cl-deep: #073b3a; --cl-red: #c81d2b; --cl-red-dk: #8f1420; --cl-cream: #fff4e0; --cl-sun: #ffd23f;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); min-height: clamp(560px, calc(100vh - 64px), 860px);
+  padding: 0; background: var(--cl-teal); border-bottom: 0; }
+.af-claw-view { position: relative; overflow: hidden; min-height: 520px; }
+.af-claw-canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+.af-claw-sign { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); white-space: nowrap; pointer-events: none;
+  background: var(--cl-red); color: var(--cl-sun); font: 400 clamp(1.25rem, 3vw, 2.4rem)/1 'Rubik Mono One', var(--font-display);
+  padding: 10px 26px; border: 5px solid var(--cl-cream); border-radius: 20px; box-shadow: 0 0 0 5px var(--cl-red), 0 10px 0 5px var(--cl-red-dk); }
+.af-claw-sign span { display: inline-block; animation: af-blink 1.6s steps(2) infinite; }
+.af-claw-sign span:nth-child(2n) { animation-delay: .4s; }
+@keyframes af-blink { 50% { color: var(--cl-cream); } }
+.af-claw-msg { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); margin: 0; max-width: calc(100% - 24px);
+  background: var(--cl-deep); color: var(--cl-sun); font: 800 .95rem/1.3 var(--font-ui); padding: 9px 18px; border-radius: 999px; text-align: center; }
+.af-claw-ticket { position: absolute; inset: 0; margin: auto; height: fit-content; width: min(400px, calc(100% - 32px));
+  background: var(--cl-cream); color: var(--cl-deep); border: 6px dashed var(--cl-red); border-radius: 22px; padding: 22px 24px 18px;
+  text-align: center; box-shadow: 0 0 0 100vmax rgba(7, 59, 58, .5); animation: af-win .4s var(--ease-out) both; }
+.af-claw-ticket[hidden] { display: none; }
+@keyframes af-win { from { transform: scale(.6) rotate(8deg); opacity: 0; } }
+.af-claw-won { margin: 0; font: 400 .85rem/1 'Rubik Mono One', var(--font-display); color: var(--cl-red); }
+.af-claw-ticket h2 { margin: 10px 0 4px; font: 400 clamp(1.3rem, 2.6vw, 1.75rem)/1.1 'Rubik Mono One', var(--font-display); color: var(--cl-deep); overflow-wrap: anywhere; }
+.af-claw-kind { margin: 0 0 6px; font-weight: 800; }
+.af-claw-ticket p { color: var(--cl-deep); }
+.af-claw-go { display: inline-flex; align-items: center; min-height: 48px; margin-top: 6px; padding: 10px 22px; border-radius: 999px;
+  background: var(--cl-red); color: #ffffff; font: 800 1.05rem/1.2 var(--font-ui); text-decoration: none; }
+.af-claw-go:hover { background: var(--cl-red-dk); }
+.af-claw-again { display: block; margin: 8px auto 0; min-height: 44px; background: none; border: 0; color: var(--cl-deep);
+  font: 800 .95rem/1.2 var(--font-ui); text-decoration: underline; cursor: pointer; }
+.af-claw-panel { background: var(--cl-red); color: var(--cl-cream); padding: 32px 26px; display: flex; flex-direction: column; gap: 18px; }
+.af-claw-panel h1 { margin: 0; color: var(--cl-cream); font: 400 clamp(1.8rem, 3vw, 2.4rem)/1.08 'Rubik Mono One', var(--font-display); }
+.ui .af-claw-lead { margin: 0; color: var(--cl-cream); font: 700 1.05rem/1.55 var(--font-ui); }
+.af-claw-controls { display: flex; flex-direction: column; gap: 16px; }
+.af-claw-pad { display: grid; grid-template-columns: repeat(3, 56px); grid-template-rows: repeat(2, 56px); gap: 8px; justify-content: center; }
+.af-claw-pad button { font: 900 1.3rem/1 var(--font-ui); background: var(--cl-cream); color: var(--cl-deep); border: 0; border-radius: 16px;
+  box-shadow: 0 5px 0 var(--cl-red-dk); cursor: pointer; touch-action: manipulation; }
+.af-claw-pad button:first-child { grid-column: 2; }
+.af-claw-pad button:nth-child(2) { grid-column: 1; grid-row: 2; }
+.af-claw-pad button:nth-child(3) { grid-column: 2; grid-row: 2; }
+.af-claw-pad button:nth-child(4) { grid-column: 3; grid-row: 2; }
+.af-claw-drop { min-height: 72px; border: 0; border-radius: 999px; background: var(--cl-sun); color: var(--cl-deep);
+  font: 400 1.4rem/1 'Rubik Mono One', var(--font-display); text-transform: uppercase; box-shadow: 0 7px 0 #a87b00; cursor: pointer; }
+.af-claw-pad button:active, .af-claw-drop:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--cl-red-dk); }
+.af-claw-small { display: flex; flex-wrap: wrap; gap: 8px; }
+.af-claw-small button { flex: 1 1 130px; min-height: 44px; background: transparent; color: var(--cl-cream); border: 3px solid var(--cl-cream);
+  border-radius: 999px; font: 800 .95rem/1.2 var(--font-ui); cursor: pointer; }
+.af-claw-small button:hover { background: rgba(255, 244, 224, .14); }
+.af-claw button:focus-visible, .af-claw a:focus-visible { outline: 4px solid var(--cl-sun); outline-offset: 3px; }
+.af-claw-count { margin: 0; font: 400 .95rem/1.2 'Rubik Mono One', var(--font-display); color: var(--cl-cream); }
+.ui .af-claw-hint { margin: 0; color: var(--cl-cream); font-size: .92rem; }
+.af-claw-panel .anvil-role-af-claw-browse { margin-top: auto; }
+.af-claw-panel .anvil-role-af-claw-browse .btn, .af-claw-panel .anvil-role-af-claw-browse button { width: 100%; background: var(--cl-cream); color: var(--cl-deep); border-color: var(--cl-cream); }
+/* no WebGL: the machine steps aside and the shelf does the job */
+.af-claw-off .af-claw-canvas, .af-claw-off .af-claw-controls { display: none; }
+.af-claw-off .af-claw-view { min-height: 260px; }
 .t-play { --s: var(--s-play); } .t-party { --s: var(--s-party); } .t-move { --s: var(--s-move); }
 .t-make { --s: var(--s-make); } .t-calm { --s: var(--s-calm); }
 .t-create { --s: var(--s-create); } .t-social { --s: var(--s-social); }
@@ -643,6 +669,7 @@ anvil-dropzone { display: contents; }
 .anvil-role-af-badge > .anvil-label-text, .anvil-role-af-badge { font: 700 .78rem/1 var(--font-ui); }
 .anvil-role-af-badge { color: var(--c-ink); background: var(--s, var(--c-surface-2)); border-radius: 999px; padding: 5px 10px; white-space: nowrap; }
 .af-game-name { margin: 2px 0 0; font: 600 1.35rem/1.15 var(--font-display); color: var(--c-ink); overflow-wrap: anywhere; }
+.af-game-name .anvil-label-text { color: inherit; }
 .anvil-role-af-line { font-size: 1rem; line-height: 1.55; color: var(--c-ink); }
 .anvil-role-af-who { color: var(--c-muted); font-size: .93rem; line-height: 1.5; }
 .af-game-go { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; color: var(--c-brand); }
@@ -676,21 +703,18 @@ anvil-dropzone { display: contents; }
   .anvil-role-af-games > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 860px) {
-  .lp-hero .ui-wrap.af-hero-in { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .af-claw { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .af-claw-view { height: clamp(380px, 58vh, 520px); min-height: 0; }
   .af-addr { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 }
 @media (max-width: 720px) {
-  .af-hero { padding: 40px 0 36px; }
+  .af-claw-panel { padding: 24px 18px 28px; }
   .anvil-role-af-games > div, .af-how-list { grid-template-columns: minmax(0, 1fr); }
-  .anvil-role-af-tiles > div { gap: 8px; }
-  .af-tile { min-height: 72px; padding: 10px 10px 8px; }
-  .af-tile-name { font-size: .92rem; }
-  .af-tile-sub { display: none; }
   .ad-visit-head { display: none; }
   .ad-visit-row { grid-template-columns: minmax(0, 1fr) 60px 60px; }
   .ad-visit-row > :nth-child(2), .ad-visit-row > :nth-child(3) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .af-tile { animation: kit-fade var(--dur-slow) ease both; animation-delay: 0ms; rotate: none !important; }
-  .af-tile:hover, .af-game:hover { transform: none; }
+  .af-claw-sign span, .af-claw-ticket { animation: none; }
+  .af-game:hover { transform: none; }
 }

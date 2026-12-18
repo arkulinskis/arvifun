@@ -36,11 +36,23 @@
   try {
     // ---- landing (visitors)
     await page('#landing', () => $('.lp-hero'), 'landing');
-    await until(() => $$('.af-tile').length === 27, 'twenty-seven tiles on the wall');
-    ok($$('.af-tile').every((a) => /^\/[a-z]+$/.test(a.getAttribute('href'))), 'landing: every tile links through the hub redirect (/key)');
-    ok($('.af-tile[href="/campfire"]') && /campfire\.arvifun\.com/.test($('.af-tile[href="/campfire"]').textContent), 'landing: a tile shows its subdomain');
-    ok(/busybun\.com/.test($('.af-tile[href="/busybun"]').textContent), 'landing: an own-domain tile shows its domain');
-    ok(/clothes\.arvifun\.com/.test($('.af-tile[href="/makeyourownclothes"]').textContent), 'landing: a subdomain that is not the key');
+    ok($('.af-claw') && $$('.af-claw-pad button').length === 4 && $('[data-claw="drop"]'), 'landing: the claw machine with its pad and Drop button');
+    ok($('.af-claw-ticket').hidden, 'landing: no prize ticket before a win');
+    await until(() => $('.af-claw.af-claw-ready, .af-claw.af-claw-off'), 'claw machine started', 30000);
+    if ($('.af-claw.af-claw-ready')) {
+      ok($('.af-claw-canvas').width > 0, 'landing: the 3D machine draws');
+      for (let i = 0; i < 4 && $('.af-claw-ticket').hidden; i++) {  // a grab slips about 1 in 5 times, on purpose
+        $('[data-claw="lucky"]').click();
+        await until(() => !$('.af-claw-ticket').hidden || /Missed|slipped/.test($('.af-claw-msg').textContent), 'a lucky grab ends', 30000);
+        await sleep(400);
+      }
+      ok(!$('.af-claw-ticket').hidden, 'landing: Lucky grab wins a prize');
+      ok(/^\/[a-z]+$/.test($('[data-claw="go"]').getAttribute('href')) && /^Play /.test($('[data-claw="go"]').textContent), 'landing: the prize links through the hub redirect (/key)');
+      ok(/Prizes: 1 \/ 27/.test($('.af-claw-count').textContent), 'landing: prize counter counts the win');
+      $('[data-claw="again"]').click();
+      await until(() => $('.af-claw-ticket').hidden, 'ticket closed');
+      ok(true, 'landing: Put it back closes the ticket');
+    } else ok(/shelf below/.test($('.af-claw-msg').textContent), 'landing: without WebGL the machine points to the shelf');
     ok($$('.af-own a').length === 12, 'landing: the twelve own domains are listed');
     ok($$('.af-game').length === 27 && /27 apps/.test($('.anvil-role-af-count').textContent), 'landing: twenty-seven app cards');
     ok(!$('.af-shelf-row').offsetParent, 'landing: game shelves hidden until Games is picked');

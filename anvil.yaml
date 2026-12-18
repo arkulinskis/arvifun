@@ -429,9 +429,10 @@ db_schema:
     server: full
     title: Users
 metadata:
-  description: "Games, creativity and social apps from one small studio: party games, VR workouts, reels, lyrics, family chores and dinner plans, each at its own address."
-  logo_img: "asset:icon-512.png"
-  title: "ArviFun: 27 browser games, creative tools and social apps"
+  description: 'Games, creativity and social apps from one small studio: party games, VR workouts, reels, lyrics, family chores
+    and dinner plans, each at its own address.'
+  logo_img: asset:icon-512.png
+  title: 'ArviFun: 27 browser games, creative tools and social apps'
 name: ArviFun
 native_deps:
   head_html: |
@@ -475,7 +476,7 @@ native_deps:
     <meta name="apple-mobile-web-app-capable" content="yes">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik+Mono+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link id="ui-favicon" rel="icon" type="image/svg+xml" href="_/theme/icon.svg?v=da1dfd614b">
     <link rel="apple-touch-icon" href="_/theme/icon-180.png?v=6ba20d1911">
     <script>
@@ -495,7 +496,8 @@ native_deps:
     <!-- Prepsto feedback panel: every "Submit feedback" link and button opens it (it is the only feedback channel). No floating button, no cookies, nothing loads until it is opened. Codes: APP_MAKER/prepsto-links.json -->
     <script src="https://prepsto.com/_/theme/widget.js" data-prepsto="ft9sx7p" data-button="false" data-label="Submit feedback" async></script>
     <link rel="stylesheet" href="_/theme/icons.css?v=8f508d76cd">
-    <link rel="stylesheet" href="_/theme/app.css?v=ef33ded41b">
+    <link rel="stylesheet" href="_/theme/app.css?v=e341f2bf38">
+    <script src="_/theme/claw3d.js?v=afd334d43b"></script>
     <script src="_/theme/app-kit.js?v=7b3000963e"></script>
 package_name: ArviFun
 runtime_options:

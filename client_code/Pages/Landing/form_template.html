@@ -1,20 +1,65 @@
 <anvil-form layout="ArviFun.Layouts.Shell">
   <anvil-block slot="content">
     <div class="page-landing af-landing">
-      <section class="lp-hero af-hero">
-        <div class="ui-wrap af-hero-in">
-          <div class="af-hero-copy">
-            <h1>Twenty-seven playful apps. <span class="af-h-accent">One toy box.</span></h1>
-            <p class="lp-lead">ArviFun is a small studio's shelf in three sections. Games: a 3D life sim on your real streets, a video party game, VR workouts, a piano game and a campfire for winding down. Creativity: make reels, lyrics, screenplays, sewing patterns and picture books starring your child. Social: fan-cast a book, share family chores or plan a Friday dinner. Every one lives at its own address, so you can go straight to the one you want.</p>
-            <div class="lp-cta">
-              <anvil-component type="Button" name="browse_button" prop:text="Browse the shelf" prop:role='["btn", "btn-primary", "btn-lg", "ic-arrow"]'></anvil-component>
-              <a class="ui-btn lg" href="/cityfuntime">Play City Fun Time</a>
-            </div>
-            <p class="af-hero-note">Everything runs in the browser on a phone, tablet or computer. Tap a tile to open it.</p>
+      <section class="lp-hero af-claw" anvil:name="claw">
+        <div class="af-claw-view">
+          <canvas class="af-claw-canvas" aria-hidden="true"></canvas>
+          <div class="af-claw-sign" aria-hidden="true"><span>A</span><span>R</span><span>V</span><span>I</span><span>F</span><span>U</span><span>N</span></div>
+          <p class="af-claw-msg" role="status">Warming up the claw&hellip;</p>
+          <div class="af-claw-ticket" role="dialog" aria-modal="false" aria-labelledby="af-claw-name" hidden>
+            <p class="af-claw-won">You won</p>
+            <h2 id="af-claw-name" data-claw="name">&nbsp;</h2>
+            <p class="af-claw-kind" data-claw="kind"></p>
+            <p data-claw="line"></p>
+            <a class="af-claw-go" data-claw="go" href="#landing">Play</a>
+            <button type="button" class="af-claw-again" data-claw="again">Put it back and play again</button>
           </div>
-          <nav class="af-wall" aria-label="All twenty-seven apps">
-            <anvil-component type="RepeatingPanel" name="wall_panel" prop:item_template="ArviFun.Items.Tile" prop:role='["af-tiles"]'></anvil-component>
-          </nav>
+        </div>
+        <div class="af-claw-panel">
+          <h1>Grab a game.</h1>
+          <p class="af-claw-lead">Twenty-seven games and apps in one machine. Whatever the claw catches is yours to play, free, right in the browser.</p>
+          <div class="af-claw-controls">
+            <div class="af-claw-pad" role="group" aria-label="Move the claw">
+              <button type="button" data-claw-move="0,-1" aria-label="Claw back">&#9650;</button>
+              <button type="button" data-claw-move="-1,0" aria-label="Claw left">&#9664;</button>
+              <button type="button" data-claw-move="0,1" aria-label="Claw forward">&#9660;</button>
+              <button type="button" data-claw-move="1,0" aria-label="Claw right">&#9654;</button>
+            </div>
+            <button type="button" class="af-claw-drop" data-claw="drop">Drop</button>
+            <div class="af-claw-small">
+              <button type="button" data-claw="shake">Shake machine</button>
+              <button type="button" data-claw="lucky">Lucky grab</button>
+            </div>
+            <p class="af-claw-count" aria-live="polite">Prizes: 0 / 27</p>
+            <p class="af-claw-hint">Click a toy and the claw goes for it. Arrow keys steer, space drops.</p>
+          </div>
+          <anvil-component type="Button" name="browse_button" prop:text="Or browse the whole shelf" prop:role='["btn", "btn-lg", "ic-arrow", "af-claw-browse"]'></anvil-component>
+        </div>
+      </section>
+
+      <section class="lp-section af-list-section">
+        <div class="ui-wrap" anvil:name="games_wrap">
+          <div class="af-list-head">
+            <h2>The shelf</h2>
+            <div class="ui-seg af-shelves" role="group" aria-label="Show section">
+              <anvil-component type="Button" name="x_all" prop:text="Everything" prop:role='["seg", "on"]'></anvil-component>
+              <anvil-component type="Button" name="x_games" prop:text="Games" prop:role='["seg"]'></anvil-component>
+              <anvil-component type="Button" name="x_create" prop:text="Creativity" prop:role='["seg"]'></anvil-component>
+              <anvil-component type="Button" name="x_social" prop:text="Social" prop:role='["seg"]'></anvil-component>
+            </div>
+          </div>
+          <div class="af-shelf-row" anvil:name="shelf_row">
+            <div class="ui-seg af-shelves" role="group" aria-label="Show games for">
+              <anvil-component type="Button" name="s_all" prop:text="All games" prop:role='["seg", "on"]'></anvil-component>
+              <anvil-component type="Button" name="s_play" prop:text="Play" prop:role='["seg"]'></anvil-component>
+              <anvil-component type="Button" name="s_party" prop:text="Party" prop:role='["seg"]'></anvil-component>
+              <anvil-component type="Button" name="s_move" prop:text="Move" prop:role='["seg"]'></anvil-component>
+              <anvil-component type="Button" name="s_make" prop:text="Make" prop:role='["seg"]'></anvil-component>
+              <anvil-component type="Button" name="s_calm" prop:text="Unwind" prop:role='["seg"]'></anvil-component>
+            </div>
+          </div>
+          <anvil-component type="Label" name="list_count" prop:role='["fine-print", "af-count"]'></anvil-component>
+          <anvil-component type="RepeatingPanel" name="game_panel" prop:item_template="ArviFun.Items.GameCard" prop:role='["af-games"]'></anvil-component>
         </div>
       </section>
 
@@ -45,32 +90,6 @@
             <div class="af-addr-line"><span class="af-addr-from">arvifun.com/<b>bun</b></span><i class="ic ic-arrow"></i><span class="af-addr-to"><b>busybun</b>.com</span></div>
             <div class="af-addr-line"><span class="af-addr-from">arvifun.com/<b>piano</b></span><i class="ic ic-arrow"></i><span class="af-addr-to"><b>doremiroad</b>.com</span></div>
           </div>
-        </div>
-      </section>
-
-      <section class="lp-section af-list-section">
-        <div class="ui-wrap" anvil:name="games_wrap">
-          <div class="af-list-head">
-            <h2>The shelf</h2>
-            <div class="ui-seg af-shelves" role="group" aria-label="Show section">
-              <anvil-component type="Button" name="x_all" prop:text="Everything" prop:role='["seg", "on"]'></anvil-component>
-              <anvil-component type="Button" name="x_games" prop:text="Games" prop:role='["seg"]'></anvil-component>
-              <anvil-component type="Button" name="x_create" prop:text="Creativity" prop:role='["seg"]'></anvil-component>
-              <anvil-component type="Button" name="x_social" prop:text="Social" prop:role='["seg"]'></anvil-component>
-            </div>
-          </div>
-          <div class="af-shelf-row" anvil:name="shelf_row">
-            <div class="ui-seg af-shelves" role="group" aria-label="Show games for">
-              <anvil-component type="Button" name="s_all" prop:text="All games" prop:role='["seg", "on"]'></anvil-component>
-              <anvil-component type="Button" name="s_play" prop:text="Play" prop:role='["seg"]'></anvil-component>
-              <anvil-component type="Button" name="s_party" prop:text="Party" prop:role='["seg"]'></anvil-component>
-              <anvil-component type="Button" name="s_move" prop:text="Move" prop:role='["seg"]'></anvil-component>
-              <anvil-component type="Button" name="s_make" prop:text="Make" prop:role='["seg"]'></anvil-component>
-              <anvil-component type="Button" name="s_calm" prop:text="Unwind" prop:role='["seg"]'></anvil-component>
-            </div>
-          </div>
-          <anvil-component type="Label" name="list_count" prop:role='["fine-print", "af-count"]'></anvil-component>
-          <anvil-component type="RepeatingPanel" name="game_panel" prop:item_template="ArviFun.Items.GameCard" prop:role='["af-games"]'></anvil-component>
         </div>
       </section>
 
