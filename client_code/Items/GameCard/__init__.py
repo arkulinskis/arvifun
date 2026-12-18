@@ -5,7 +5,7 @@ from ... import state
 
 
 class GameCard(GameCardTemplate):
-    """A game in the game list (landing and #home). item = a row from catalog.items(). The whole card is one
+    """An app in the app list (landing and #home). item = a row from catalog.items(). The whole card is one
     link through the hub's redirect (/<key> -> the game's address)."""
 
     def __init__(self, **properties):

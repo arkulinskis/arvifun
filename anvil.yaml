@@ -429,13 +429,14 @@ db_schema:
     server: full
     title: Users
 metadata:
-  description: "Fifteen browser games and playful toys from one small studio: arcade, party, VR workouts, music and cartoon makers, each at its own address."
-  logo_img: "asset:icon-512.png"
-  title: "ArviFun: 15 browser games and toys, one address each"
+  description: 'Fifteen browser games and playful toys from one small studio: arcade, party, VR workouts, music and cartoon
+    makers, each at its own address.'
+  logo_img: asset:icon-512.png
+  title: 'ArviFun: 15 browser games and toys, one address each'
 name: ArviFun
 native_deps:
   head_html: |
-    <script src="_/theme/legal-kit.js?v=e460be8e02"></script>
+    <script src="_/theme/legal-kit.js?v=8973e5cc2b"></script>
     <!-- seo:start (APP_MAKER/seo: edit seo/apps/arvifun.json and run seo.py, not here) -->
     <link rel="canonical" href="https://arvifun.com/">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -492,7 +493,7 @@ native_deps:
     <!-- Prepsto feedback panel: every "Submit feedback" link and button opens it (it is the only feedback channel). No floating button, no cookies, nothing loads until it is opened. Codes: APP_MAKER/prepsto-links.json -->
     <script src="https://prepsto.com/_/theme/widget.js" data-prepsto="ft9sx7p" data-button="false" data-label="Submit feedback" async></script>
     <link rel="stylesheet" href="_/theme/icons.css?v=8f508d76cd">
-    <link rel="stylesheet" href="_/theme/app.css?v=35cf186c60">
+    <link rel="stylesheet" href="_/theme/app.css?v=ef33ded41b">
     <script src="_/theme/app-kit.js?v=7b3000963e"></script>
 package_name: ArviFun
 runtime_options:

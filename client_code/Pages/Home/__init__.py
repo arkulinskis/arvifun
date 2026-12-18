@@ -5,12 +5,13 @@ from ... import catalog, state
 
 
 class Home(HomeTemplate):
-    """#home, for signed-in people (mostly the admin): the fifteen games as cards, each a link through the redirect."""
+    """#home, for signed-in people (mostly the admin): every app on the shelf (games, creativity, social) as cards,
+    each a link through the redirect."""
 
     def __init__(self, args=(), **properties):
         super().__init__(**properties)
         state.heading(self.hello, 1)
         me = state.me() or {}
         first = (me.get("name") or "").split(" ")[0]
-        self.hello.text = "Your games, %s" % first if first else "Your games"
+        self.hello.text = "Your apps, %s" % first if first else "Your apps"
         self.game_panel.items = catalog.items()

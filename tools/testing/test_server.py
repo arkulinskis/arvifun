@@ -144,7 +144,13 @@ assert [g["key"] for g in _cat["GAMES"]] == list(R.GAMES), "catalog.py and Redir
 assert all(R.GAMES[g["key"]][0] == g["alias"] and R.GAMES[g["key"]][1] == g["name"] and R.GAMES[g["key"]][2] == g["home"]
            for g in _cat["GAMES"]), "same alias, name and own domain on both sides"
 assert len(set(R.GAMES) | {a for a, _, _, _ in R.GAMES.values()}) == 2 * len(R.GAMES), "keys and aliases are all different"
-assert all(bool(home) != bool(url) for _, _, home, url in R.GAMES.values()), "a game has an own domain or an .anvil.app address"
+assert all(R.SUBS.get(g["key"], g["key"]) == (g.get("sub") or g["key"]) for g in _cat["GAMES"]), "same subdomain on both sides"
+assert set(R.SUBS) <= set(R.GAMES) and not any(R.GAMES[k][2] for k in R.SUBS), "SUBS only names subdomain apps"
+assert not any(home and url for _, _, home, url in R.GAMES.values()), "an own-domain app has no .anvil.app fallback"
+assert all(g["section"] in dict(_cat["SECTIONS"]) and g["section"] != "all" for g in _cat["GAMES"]), "every app has a section"
+assert [_cat["count"](s) for s in ("games", "create", "social")] == [15, 8, 4], "15 games, 8 creativity, 4 social apps"
+assert {r["key"] for r in _cat["items"]("play", "games")} <= {r["key"] for r in _cat["items"](section="games")}
+assert len(_cat["items"]()) == len(R.GAMES) and len(_cat["items"](section="social")) == 4
 for key, (alias, name, home, url) in R.GAMES.items():
     for path in ("/" + key, "/" + alias):
         assert path in ENDPOINTS, path
@@ -171,6 +177,13 @@ assert ENDPOINTS["/piano"]().headers["Location"] == "https://doremiroad.com/", "
 assert call("admin_overview")["visits"] == 6
 ok(call("set_redirect_mode", "subdomain"))
 assert ENDPOINTS["/taichiplease"]().headers["Location"] == "https://taichiplease.arvifun.com/"
+assert ENDPOINTS["/clothes"]().headers["Location"] == "https://clothes.arvifun.com/", "subdomain != key"
+assert ENDPOINTS["/videoblogbuddy"]().headers["Location"] == "https://videoblog.arvifun.com/"
+assert ENDPOINTS["/lyrics"]().headers["Location"] == "https://yabanana.com/"
+assert ENDPOINTS["/cast"]().headers["Location"] == "https://perfectcast.arvifun.com/"
+ok(call("set_redirect_mode", "anvil"))
+assert ENDPOINTS["/reels"]().headers["Location"] == "https://reelstuber.arvifun.com/", "no .anvil.app address: subdomain"
+ok(call("set_redirect_mode", "subdomain"))
 
 # ---------------------------------------------------------------------------------- Privacy & Terms
 if "legal_server" in M:

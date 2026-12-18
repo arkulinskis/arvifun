@@ -39,8 +39,8 @@
     await page('#admin/overview', () => $$('.ad-stat').length >= 3);
     ok(/\d/.test($('.ad-stat').textContent), 'overview: the numbers');
     ok($('.anvil-role-avatar button') && (document.querySelector('.ui-menu a[href="#admin"]') || {}).offsetParent !== undefined, 'menu has the Admin link');
-    await page('#admin/games', () => $$('.ad-visit-row').length === 15);
-    ok(/visit/.test($('.anvil-role-ad-visits-line').textContent), 'games: fifteen rows and the visit line');
+    await page('#admin/games', () => $$('.ad-visit-row').length === 27);
+    ok(/visit/.test($('.anvil-role-ad-visits-line').textContent), 'games: twenty-seven rows and the visit line');
     byText('.ad-mode button', '.anvil.app addresses').click();
     await until(() => /anvil\.app/.test($('.ad-visit-row').textContent), 'mode saved');
     ok(true, 'games: switching to .anvil.app addresses changes where rows send people');

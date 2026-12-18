@@ -1,9 +1,10 @@
-"""The redirector: arvifun.com/<key> or /<alias> -> the game's address (302, counted per day).
+"""The redirector: arvifun.com/<key> or /<alias> -> the app's address (302, counted per day).
 
-A game's address is https://<key>.arvifun.com/, or its own domain for the six that kept one (busybun.com, ...).
-While the subdomains aren't connected yet, an admin can switch the hub to send visitors to those games' .anvil.app
-addresses instead (Admin -> Games); own-domain games always go to their domain. The keys, aliases and domains match
-client_code/catalog.py (tested).
+ArviFun lists games, creativity apps and social apps. An app's address is https://<sub>.arvifun.com/ (sub = the key,
+or SUBS[key] where the subdomain is shorter), or its own domain for the ones that kept one (busybun.com, ...).
+While the subdomains aren't connected yet, an admin can switch the hub to send visitors to those apps' .anvil.app
+addresses instead (Admin -> Games); apps without an .anvil.app address and own-domain apps ignore the switch. The
+keys, aliases, subdomains and domains match client_code/catalog.py (tested).
 """
 import datetime as dt
 
@@ -14,7 +15,7 @@ from anvil.tables import app_tables
 from . import common as C
 
 DOMAIN = "arvifun.com"
-# key: (alias, name, own domain or None, the game's .anvil.app address or None)
+# key: (alias, name, own domain or None, the app's .anvil.app address or None)
 GAMES = {
     "cityfuntime": ("city", "City Fun Time", None, "https://city-fun-time.anvil.app"),
     "busybun": ("bun", "Busy Bun", "busybun.com", None),
@@ -31,7 +32,23 @@ GAMES = {
     "imgnovella": ("novel", "ImgNovella", None, "https://imgnovella.anvil.app"),
     "campfire": ("fire", "Campfire", None, "https://campfire.anvil.app"),
     "taichiplease": ("taichi", "Tai Chi Please", None, "https://tai-chi-please.anvil.app"),
+    # Creativity (the subdomain apps' old .anvil.app names are gone: no fallback)
+    "reelstuber": ("reels", "Reelstuber", None, None),
+    "videoblogbuddy": ("videoblog", "VideoBlog Buddy", None, None),
+    "hookline": ("hooks", "Hookline", None, None),
+    "walltracer": ("trace", "WallTracer", None, None),
+    "makeyourownclothes": ("clothes", "Make Your Own Clothes", None, None),
+    "yabanana": ("lyrics", "Yabanana", "yabanana.com", None),
+    "oscreenplay": ("script", "OScreenplay", "oscreenplay.com", None),
+    "littleherobooks": ("hero", "Little Hero App", "littleheroapp.com", None),
+    # Social
+    "perfectcast": ("cast", "PerfectCast", None, None),
+    "funtoplan": ("chores", "Fun To Plan", "funtoplan.com", None),
+    "planfriday": ("dinner", "Plan Friday", "planfriday.com", None),
+    "adorablescience": ("science", "Adorable Science", "adorablescience.com", None),
 }
+# where the arvifun.com subdomain isn't the key
+SUBS = {"videoblogbuddy": "videoblog", "makeyourownclothes": "clothes"}
 MODES = ("subdomain", "anvil")
 
 
@@ -46,7 +63,7 @@ def target(key, how=None):
         return "https://%s/" % home
     if (how or mode()) == "anvil" and anvil_url:
         return anvil_url + "/"
-    return "https://%s.%s/" % (key, DOMAIN)
+    return "https://%s.%s/" % (SUBS.get(key, key), DOMAIN)
 
 
 def count(key, day=None):
@@ -59,7 +76,7 @@ def count(key, day=None):
 
 
 def go(key):
-    """The redirect response for one game (counting never blocks the visitor)."""
+    """The redirect response for one app (counting never blocks the visitor)."""
     try:
         count(key)
     except Exception as e:  # noqa: BLE001 (a missing table before the schema is accepted)
@@ -83,7 +100,7 @@ if _route is not None:
 
 @anvil.server.callable(require_user=True)
 def admin_games():
-    """Per game: visits in the last 30 days and all time, where the hub sends people now."""
+    """Per app: visits in the last 30 days and all time, where the hub sends people now."""
     C.require_admin()
     since = C.now().date() - dt.timedelta(days=29)
     month, total = {}, {}

@@ -1,9 +1,10 @@
 # ArviFun
 
-The front door of ArviFun (arvifun.com), the games brand: one page that lists fifteen browser games and playful toys
-and sends visitors to each game's own address. Nine games live on a subdomain (`<key>.arvifun.com`); six kept their
-own domain (busybun.com, doremiroad.com, quickybricks.com, poundfighter.com, subsudo.com, toonyloony.com) and the hub
-names and links that domain. Each game is its own Anvil app; this one is the hub and the redirector. Built on
+The front door of ArviFun (arvifun.com): one page that lists twenty-seven browser apps in three sections (Games: 15,
+Creativity: 8, Social: 4; approved 2026-12-15, master list APP_MAKER/portfolio.json) and sends visitors to each app's
+own address. Fifteen live on a subdomain (`<key>.arvifun.com`, or `videoblog.` / `clothes.` where the subdomain is
+shorter than the key); twelve kept their own domain and the hub names and links that domain. Each app is its own
+Anvil app; this one is the hub and the redirector. Built on
 [Anvil](https://anvil.works) as native Anvil Forms (Python + HTML templates, a layout, custom components,
 RepeatingPanels). Made 2026-12-09 from the YourUpskill hub.
 
@@ -13,9 +14,9 @@ RepeatingPanels). Made 2026-12-09 from the YourUpskill hub.
 ## What it does
 
 **Visitors**
-- Landing: a wall of fifteen tiles in shelf colours (hero; each tile shows the game's address and opens it), a
-  short-address explainer with the six own domains listed, the game list with shelf filters (Play, Party, Move, Make,
-  Unwind), how it works, FAQ.
+- Landing: a wall of twenty-seven tiles in shelf colours (hero; each tile shows the app's address and opens it), a
+  short-address explainer with the twelve own domains listed, the app list with section filters (Everything, Games,
+  Creativity, Social; Games also has shelf filters Play, Party, Move, Make, Unwind), how it works, FAQ.
 - Short addresses: `arvifun.com/<key>` and `arvifun.com/<alias>` answer with a 302 to the game's address (server
   routes in `server_code/Redirects.py`). `arvifun.com/#<key or alias>` works too (router.py hands it to the route).
 
@@ -36,6 +37,26 @@ RepeatingPanels). Made 2026-12-09 from the YourUpskill hub.
 | ImgNovella | imgnovella.arvifun.com | /novel | imgnovella.anvil.app |
 | Campfire | campfire.arvifun.com | /fire | campfire.anvil.app |
 | Tai Chi Please | taichiplease.arvifun.com | /taichi | tai-chi-please.anvil.app |
+
+| Creativity | Address | Alias | .anvil.app fallback |
+|---|---|---|---|
+| Reelstuber | reelstuber.arvifun.com | /reels | - |
+| VideoBlog Buddy | videoblog.arvifun.com | /videoblog | - |
+| Hookline | hookline.arvifun.com | /hooks | - |
+| WallTracer | walltracer.arvifun.com | /trace | - |
+| Make Your Own Clothes | clothes.arvifun.com | /clothes | - |
+| Yabanana | yabanana.com (own domain) | /lyrics | - |
+| OScreenplay | oscreenplay.com (own domain) | /script | - |
+| Little Hero App | littleheroapp.com (own domain) | /hero | - |
+
+| Social | Address | Alias | .anvil.app fallback |
+|---|---|---|---|
+| PerfectCast | perfectcast.arvifun.com | /cast | - |
+| Fun To Plan | funtoplan.com (own domain) | /chores | - |
+| Plan Friday | planfriday.com (own domain) | /dinner | - |
+| Adorable Science | adorablescience.com (own domain) | /science | - |
+
+Subdomain apps without an .anvil.app fallback always go to their subdomain, whatever the admin switch says.
 
 **Admins**
 - Admin -> Games: visits per game (last 30 days, all time; one row per game per day in table `clicks`, no personal
@@ -93,7 +114,7 @@ git push origin master                   # deploy
 ## Project layout
 
 ```
-client_code/    catalog.py (the fifteen games), startup.py, router.py, state.py, auth.py, legal.py; Layouts/Shell, Pages/*, Components/*, Items/*, Dialogs/*
+client_code/    catalog.py (all 27 apps, 3 sections), startup.py, router.py, state.py, auth.py, legal.py; Layouts/Shell, Pages/*, Components/*, Items/*, Dialogs/*
 server_code/    common.py, Redirects.py (routes + visit counts), Accounts.py, Admin.py, DemoData.py, Feedback.py, SchemaCheck.py, legal_server.py
 theme/assets/   app.css, icons.css (generated), app-kit.js, theme.css (spinner), icon.svg + PNG icons
 tools/          check.py, assets.py, build_icons.py, make_icons.py, ui_test.py + ui/, live/drive.mjs, testing/

@@ -1,18 +1,21 @@
 ---
 name: arvifun
-description: Context, workflow and recipes for ArviFun (folder arvifun), the user's Anvil app built as native Anvil Forms (Python + HTML templates, a layout, custom components, RepeatingPanels). The arvifun.com games hub: lists fifteen games and redirects /<key> and /<alias> to <key>.arvifun.com or the game's own domain, counting visits. Load this before any feature request, bug fix, restyle, content change or deploy for this app.
+description: Context, workflow and recipes for ArviFun (folder arvifun), the user's Anvil app built as native Anvil Forms (Python + HTML templates, a layout, custom components, RepeatingPanels). The arvifun.com hub: lists 27 apps in three sections (Games, Creativity, Social) and redirects /<key> and /<alias> to the app's arvifun.com subdomain or own domain, counting visits. Load this before any feature request, bug fix, restyle, content change or deploy for this app.
 ---
 
 # ArviFun: working on the app
 
 **What it is:** the front door of ArviFun, the user's games brand (made 2026-12-09, cloned from the YourUpskill
 hub; not Addanapp or Arkvital branding on the page itself, only the standard footer lines). Visitors see a wall of
-fifteen game tiles and a game list; every game link goes to `/<key>` (server route, 302) which counts the visit in
+twenty-seven tiles and an app list with section filters (Games 15, Creativity 8, Social 4); every link goes to `/<key>` (server route, 302) which counts the visit in
 `clicks` and sends them to `https://<key>.arvifun.com/`, to the game's own domain, or (subdomain games only) to the
 .anvil.app address when Admin -> Games is set to that. Accounts exist only for the admin. The games are separate apps
 (keys in APP_MAKER/apps.json). On subdomains: cityfuntime, mafiacamp, photohunt, snackpuncher, humbeat, vrtotoon,
 imgnovella, campfire, taichiplease. Own domains (the user asked that the hub names them): busybun.com, doremiroad.com,
-quickybricks.com, poundfighter.com, subsudo.com, toonyloony.com.
+quickybricks.com, poundfighter.com, subsudo.com, toonyloony.com. Creativity (added 2026-12-18): reelstuber,
+videoblogbuddy (videoblog.arvifun.com), hookline, walltracer, makeyourownclothes (clothes.arvifun.com) on subdomains
+(no .anvil.app fallback), yabanana.com, oscreenplay.com, littleheroapp.com. Social: perfectcast (subdomain), funtoplan.com,
+planfriday.com, adorablescience.com. A subdomain that isn't the key: `sub` in catalog.py + `SUBS` in Redirects.py.
 
 **Where it lives:**
 - Folder `C:\Users\arkvi\Documents\CLAUDE\arvifun\` = the git clone of **github.com/arkulinskis/arvifun**, branch `master`.

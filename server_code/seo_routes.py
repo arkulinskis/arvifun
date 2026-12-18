@@ -15,9 +15,9 @@ except ImportError:  # seo.py imports this file outside Anvil to render previews
 
 SEO = {
  "name": "ArviFun",
- "title": "ArviFun: 15 browser games and toys, one address each",
- "tagline": "Fifteen little games. One toy box.",
- "description": "Fifteen browser games and playful toys from one small studio: arcade, party, VR workouts, music and cartoon makers, each at its own address.",
+ "title": "ArviFun: 27 browser games, creative tools and social apps",
+ "tagline": "Twenty-seven playful apps. One toy box.",
+ "description": "Games, creativity and social apps from one small studio: party games, VR workouts, reels, lyrics, family chores and dinner plans, each at its own address.",
  "keywords": [
   "free browser games",
   "online party game with friends",
@@ -30,39 +30,51 @@ SEO = {
   "cartoon maker for kids",
   "visual novel maker",
   "virtual campfire",
-  "tai chi for beginners online"
+  "tai chi for beginners online",
+  "reels maker in the browser",
+  "lyrics writing app",
+  "family chore board",
+  "dinner party planner"
  ],
  "type": "WebSite",
  "category": "GameApplication",
- "audience": "Families, kids with a grown-up, friends looking for a party game, VR owners and anyone who wants something playful in the browser",
+ "audience": "Families, kids with a grown-up, friends looking for a party game, VR owners, makers and creators, and anyone who wants something playful in the browser",
  "about": [
-  "ArviFun is the home of fifteen browser games and playful toys from one small studio in Montréal. City Fun Time rebuilds your real neighbourhood in 3D as a life sim, Busy Bun is an arcade adventure for a little bao bun, Doremi Road is a piano-learning game and QuickyBricks is a silly game of squishy cubes for little kids. Mafia Camp is a video party game for 3 to 10 friends and PhotoHunt turns a birthday into a photo scavenger hunt. Snackpuncher is a VR punching quest, PoundFighter a micro-workout monster game and Subsudo a virtual fight club. Humbeat makes songs from your humming, ToonyLoony and VRtoToon make cartoons, ImgNovella makes visual novels, Campfire is a live campfire and Tai Chi Please is gentle morning tai chi.",
-  "Most games live at their name in front of arvifun.com, for example mafiacamp.arvifun.com or campfire.arvifun.com, and short links such as arvifun.com/mafia or arvifun.com/fire lead to the right game. Six games kept their own domain: busybun.com, doremiroad.com, quickybricks.com, poundfighter.com, subsudo.com and toonyloony.com."
+  "ArviFun is the home of twenty-seven browser apps from one small studio in Montréal, in three sections: Games, Creativity and Social.",
+  "Games: City Fun Time rebuilds your real neighbourhood in 3D as a life sim, Busy Bun is an arcade adventure for a little bao bun, Doremi Road is a piano-learning game and QuickyBricks is a silly game of squishy cubes for little kids. Mafia Camp is a video party game for 3 to 10 friends and PhotoHunt turns a birthday into a photo scavenger hunt. Snackpuncher is a VR punching quest, PoundFighter a micro-workout monster game and Subsudo a virtual fight club. Humbeat makes songs from your humming, ToonyLoony and VRtoToon make cartoons, ImgNovella makes visual novels, Campfire is a live campfire and Tai Chi Please is gentle morning tai chi.",
+  "Creativity: Reelstuber turns a long video into reels in the browser, VideoBlog Buddy records and edits videos about the apps you build, Hookline is a LinkedIn writing studio and WallTracer pins a picture to your wall in a Quest headset so you can trace it. Make Your Own Clothes drafts made-to-measure sewing patterns, Yabanana is for writing lyrics over beats, OScreenplay takes a half-idea to screenplay pages and Little Hero App makes picture books starring your child.",
+  "Social: PerfectCast is for fan-casting new romantasy books, Fun To Plan is a family chore board with brownie points, Plan Friday plans a last-minute weekend dinner party with one link, and Adorable Science is community-written, well-sourced science news.",
+  "Most apps live at their name in front of arvifun.com, for example mafiacamp.arvifun.com, reelstuber.arvifun.com or clothes.arvifun.com, and short links such as arvifun.com/mafia or arvifun.com/reels lead to the right app. Twelve kept their own domain: busybun.com, doremiroad.com, quickybricks.com, poundfighter.com, subsudo.com, toonyloony.com, yabanana.com, oscreenplay.com, littleheroapp.com, funtoplan.com, planfriday.com and adorablescience.com."
  ],
  "features": [
-  "Fifteen games and toys on one wall, each at its own address",
-  "Short links: arvifun.com/mafia, /city, /fire, /bun and more",
-  "Game list sorted into shelves: play, party, move, make and unwind",
-  "Links to the six games with their own domain: busybun.com, doremiroad.com, quickybricks.com, poundfighter.com, subsudo.com, toonyloony.com",
-  "Works in the browser on phone, tablet or computer; VR games also play on a Meta Quest"
+  "Twenty-seven apps on one wall, each at its own address",
+  "Three sections: fifteen games, eight creativity apps and four social apps",
+  "Short links: arvifun.com/mafia, /city, /fire, /reels, /lyrics, /dinner and more",
+  "Games sorted into shelves: play, party, move, make and unwind",
+  "Links to the twelve apps with their own domain, from busybun.com to adorablescience.com",
+  "Works in the browser on phone, tablet or computer; VR apps also run on a Meta Quest"
  ],
  "faq": [
   [
    "Is ArviFun free?",
-   "Every game opens for free in the browser. If a game sells anything extra, it says so clearly on its own pages before you pay."
+   "Every app opens for free in the browser. If an app sells anything extra, it says so clearly on its own pages before you pay."
   ],
   [
    "Do I need one account for everything?",
-   "Not yet. Each game is its own app and keeps its own account."
+   "Not yet. Each one is its own app and keeps its own account."
   ],
   [
-   "Why do some games have a different domain?",
-   "Busy Bun, Doremi Road, QuickyBricks, PoundFighter, Subsudo and ToonyLoony already had their own names on the web, so they kept them. ArviFun links to them, and short links like arvifun.com/bun still work."
+   "What are the three sections?",
+   "Games are for playing, moving and winding down. Creativity is for making things: reels, videos, posts, murals, clothes, lyrics, screenplays and picture books. Social is for doing things with other people: fan-casting books, family chores, Friday dinners and science news."
+  ],
+  [
+   "Why do some apps have a different domain?",
+   "Busy Bun, Doremi Road, QuickyBricks, PoundFighter, Subsudo, ToonyLoony, Yabanana, OScreenplay, Little Hero App, Fun To Plan, Plan Friday and Adorable Science already had their own names on the web, so they kept them. ArviFun links to them, and short links like arvifun.com/bun still work."
   ]
  ],
  "free": True,
  "site": "https://arvifun.com",
- "updated": "2026-12-09",
+ "updated": "2026-12-18",
  "icon": "icon-512.png",
  "colors": {
   "bg": "#fff7ec",

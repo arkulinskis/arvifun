@@ -23,6 +23,7 @@
   --c-on-status: #fff;
   /* shelf colours: tile and card fills (text on them is --c-ink) */
   --s-play: #ffd9c4; --s-party: #e7dcff; --s-move: #cdf2d8; --s-make: #d3e7ff; --s-calm: #d4efec;
+  --s-create: #fff0b8; --s-social: #ffdbe8;  /* the Creativity and Social sections */
   --radius: 16px; --radius-sm: 10px;
   --shadow: 0 1px 0 rgba(34, 26, 51, .05), 0 8px 22px -10px rgba(34, 26, 51, .18);
   --shadow-lg: 0 18px 44px -12px rgba(34, 26, 51, .24);
@@ -37,7 +38,7 @@
   :root:not([data-theme="light"]) {
     --c-bg: #17121f; --c-surface: #201a2b; --c-surface-2: #2a2337; --c-ink: #f3eefa; --c-muted: #bdb3cc; --c-faint: #a89eb8;
     --c-line: #382f47; --c-brand: #ff9a5c; --c-brand-ink: #1d0f05; --c-brand-soft: #3a2416; --c-accent: #ffd166; --c-accent-ink: #2a1c00;
-    --s-play: #4a2a1e; --s-party: #33284f; --s-move: #1f3d2c; --s-make: #1d3350; --s-calm: #1c3b3a;
+    --s-play: #4a2a1e; --s-party: #33284f; --s-move: #1f3d2c; --s-make: #1d3350; --s-calm: #1c3b3a; --s-create: #45391a; --s-social: #4a2233;
     --c-good: #5fd19b; --c-good-soft: #15291f; --c-warn: #f0b34f; --c-warn-soft: #2d2311; --c-bad: #ff8a80; --c-bad-soft: #321a19; --c-on-status: #0c1510;
     --shadow: none; --shadow-lg: 0 18px 50px rgba(0, 0, 0, .5); color-scheme: dark;
   }
@@ -45,7 +46,7 @@
 :root[data-theme="dark"] {
   --c-bg: #17121f; --c-surface: #201a2b; --c-surface-2: #2a2337; --c-ink: #f3eefa; --c-muted: #bdb3cc; --c-faint: #a89eb8;
     --c-line: #382f47; --c-brand: #ff9a5c; --c-brand-ink: #1d0f05; --c-brand-soft: #3a2416; --c-accent: #ffd166; --c-accent-ink: #2a1c00;
-    --s-play: #4a2a1e; --s-party: #33284f; --s-move: #1f3d2c; --s-make: #1d3350; --s-calm: #1c3b3a;
+    --s-play: #4a2a1e; --s-party: #33284f; --s-move: #1f3d2c; --s-make: #1d3350; --s-calm: #1c3b3a; --s-create: #45391a; --s-social: #4a2233;
     --c-good: #5fd19b; --c-good-soft: #15291f; --c-warn: #f0b34f; --c-warn-soft: #2d2311; --c-bad: #ff8a80; --c-bad-soft: #321a19; --c-on-status: #0c1510;
     --shadow: none; --shadow-lg: 0 18px 50px rgba(0, 0, 0, .5); color-scheme: dark;
 }
@@ -581,11 +582,11 @@ anvil-dropzone { display: contents; }
 .af-hero .lp-lead { font-size: 1.15rem; line-height: 1.6; max-width: 36em; }
 .af-hero-note { margin: 18px 0 0; color: var(--c-muted); font-size: .98rem; }
 
-/* the wall: fifteen tiles in shelf colours that pop onto the shelf on first load (the one authored moment) */
+/* the wall: a tile per app in shelf colours that pop onto the shelf on first load (the one authored moment) */
 .af-wall { position: relative; }
 .anvil-role-af-tiles > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .af-tile {
-  position: relative; display: grid; align-content: space-between; gap: 6px; min-height: 92px; padding: 12px 12px 10px;
+  position: relative; display: grid; align-content: space-between; gap: 6px; min-height: 84px; padding: 12px 12px 10px;
   background: var(--s, var(--c-surface)); border-radius: var(--radius); color: var(--c-ink); text-decoration: none;
   box-shadow: inset 0 -4px 0 rgba(34, 26, 51, .10), var(--shadow);
   transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) ease;
@@ -604,6 +605,7 @@ anvil-dropzone { display: contents; }
 }
 .t-play { --s: var(--s-play); } .t-party { --s: var(--s-party); } .t-move { --s: var(--s-move); }
 .t-make { --s: var(--s-make); } .t-calm { --s: var(--s-calm); }
+.t-create { --s: var(--s-create); } .t-social { --s: var(--s-social); }
 
 /* ---- short addresses + own domains */
 .af-addr-section { background: var(--c-surface); border-bottom: 1px solid var(--c-line); }
@@ -627,6 +629,7 @@ anvil-dropzone { display: contents; }
 .af-list-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 6px; }
 .af-list-head h2 { margin: 0; }
 .af-shelves { flex-wrap: wrap; }
+.af-shelf-row { display: flex; justify-content: flex-end; margin-top: 10px; }
 .anvil-role-af-count { margin: 8px 0 18px; }
 .anvil-role-af-games > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .af-game {
