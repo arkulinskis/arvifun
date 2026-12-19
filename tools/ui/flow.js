@@ -48,13 +48,13 @@
       }
       ok(!$('.af-claw-ticket').hidden, 'landing: Lucky grab wins a prize');
       ok(/^\/[a-z]+$/.test($('[data-claw="go"]').getAttribute('href')) && /^Play /.test($('[data-claw="go"]').textContent), 'landing: the prize links through the hub redirect (/key)');
-      ok(/Prizes: 1 \/ 27/.test($('.af-claw-count').textContent), 'landing: prize counter counts the win');
+      ok(/Prizes: 1 \/ 28/.test($('.af-claw-count').textContent), 'landing: prize counter counts the win');
       $('[data-claw="again"]').click();
       await until(() => $('.af-claw-ticket').hidden, 'ticket closed');
       ok(true, 'landing: Put it back closes the ticket');
     } else ok(/shelf below/.test($('.af-claw-msg').textContent), 'landing: without WebGL the machine points to the shelf');
     ok($$('.af-own a').length === 12, 'landing: the twelve own domains are listed');
-    ok($$('.af-game').length === 27 && /27 apps/.test($('.anvil-role-af-count').textContent), 'landing: twenty-seven app cards');
+    ok($$('.af-game').length === 28 && /28 apps/.test($('.anvil-role-af-count').textContent), 'landing: twenty-eight app cards');
     ok(!$('.af-shelf-row').offsetParent, 'landing: game shelves hidden until Games is picked');
     await click('.af-shelves button', 'Creativity');
     await until(() => $$('.af-game').length === 8, 'creativity');
@@ -63,13 +63,13 @@
     await until(() => $$('.af-game').length === 4, 'social');
     ok($('.af-game[href="/planfriday"]'), 'landing: Social shows its four apps');
     await click('.af-shelves button', 'Games');
-    await until(() => $$('.af-game').length === 15 && $('.af-shelf-row').offsetParent, 'games + shelves');
-    ok(/15 games/.test($('.anvil-role-af-count').textContent), 'landing: Games shows fifteen games and the shelves');
+    await until(() => $$('.af-game').length === 16 && $('.af-shelf-row').offsetParent, 'games + shelves');
+    ok(/16 games/.test($('.anvil-role-af-count').textContent), 'landing: Games shows sixteen games and the shelves');
     await click('.af-shelves button', 'Move');
     await until(() => $$('.af-game').length === 3, 'filtered to three');
     ok(/3 games/.test($('.anvil-role-af-count').textContent) && $('.af-game[href="/snackpuncher"]'), 'landing: shelf filter shows the three Move games');
     await click('.af-shelves button', 'Everything');
-    await until(() => $$('.af-game').length === 27, 'all again');
+    await until(() => $$('.af-game').length === 28, 'all again');
     ok(true, 'landing: Everything brings back the full list');
     const res = await fetch('/fire', { redirect: 'manual' });
     ok(res.type === 'opaqueredirect' || res.status === 302, 'redirect: /fire answers with a redirect');
@@ -93,8 +93,8 @@
     ok($('.anvil-role-avatar button') && /FT/.test($('.anvil-role-avatar button').textContent), 'header: account button with initials');
 
     // ---- home: the game cards for signed-in people
-    await page('#home', () => $$('.af-game').length === 27, 'home');
-    ok($('.af-game[href="/taichiplease"]') && $('.af-game[href="/adorablescience"]'), 'home: all twenty-seven apps as links through the redirect');
+    await page('#home', () => $$('.af-game').length === 28, 'home');
+    ok($('.af-game[href="/taichiplease"]') && $('.af-game[href="/adorablescience"]'), 'home: all twenty-eight apps as links through the redirect');
 
     // ---- profile: change the name
     await page('#profile', () => $('.pf-grid'), 'profile');

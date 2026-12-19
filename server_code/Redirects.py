@@ -23,6 +23,7 @@ GAMES = {
     "quickybricks": ("cubes", "QuickyBricks", "quickybricks.com", None),
     "mafiacamp": ("mafia", "Mafia Camp", None, "https://mafia-camp-game.anvil.app"),
     "photohunt": ("hunt", "PhotoHunt", None, "https://photohunt.anvil.app"),
+    "photobooth": ("booth", "Photobooth", None, None),
     "snackpuncher": ("punch", "Snackpuncher", None, "https://snackpuncher.anvil.app"),
     "poundfighter": ("monsters", "PoundFighter", "poundfighter.com", None),
     "subsudo": ("fight", "Subsudo", "subsudo.com", None),

@@ -1,6 +1,6 @@
 # ArviFun
 
-The front door of ArviFun (arvifun.com): one page that lists twenty-seven browser apps in three sections (Games: 15,
+The front door of ArviFun (arvifun.com): one page that lists twenty-eight browser apps in three sections (Games: 16,
 Creativity: 8, Social: 4; approved 2026-12-15, master list APP_MAKER/portfolio.json) and sends visitors to each app's
 own address. Fifteen live on a subdomain (`<key>.arvifun.com`, or `videoblog.` / `clothes.` where the subdomain is
 shorter than the key); twelve kept their own domain and the hub names and links that domain. Each app is its own
@@ -116,7 +116,7 @@ git push origin master                   # deploy
 ## Project layout
 
 ```
-client_code/    catalog.py (all 27 apps, 3 sections), startup.py, router.py, state.py, auth.py, legal.py; Layouts/Shell, Pages/*, Components/*, Items/*, Dialogs/*
+client_code/    catalog.py (all 28 apps, 3 sections), startup.py, router.py, state.py, auth.py, legal.py; Layouts/Shell, Pages/*, Components/*, Items/*, Dialogs/*
 server_code/    common.py, Redirects.py (routes + visit counts), Accounts.py, Admin.py, DemoData.py, Feedback.py, SchemaCheck.py, legal_server.py
 theme/assets/   app.css, icons.css (generated), app-kit.js, theme.css (spinner), icon.svg + PNG icons
 tools/          check.py, assets.py, build_icons.py, make_icons.py, ui_test.py + ui/, live/drive.mjs, testing/

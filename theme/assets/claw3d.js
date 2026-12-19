@@ -80,6 +80,16 @@
       g.add(mesh(box(0.22, 0.1, 0.2), M('#222222'), 0.28, 0.35, 0));
       g.add(mesh(box(0.12, 0.08, 0.06), glow('#fff3b0'), -0.3, 0.2, 0.22));
     },
+    photobooth(g) { // tomato camera with bunny ears
+      g.add(mesh(box(0.9, 0.6, 0.4), M('#e8432f'), 0, -0.08, 0));
+      g.add(mesh(cyl(0.2, 0.22, 0.2, 24), M('#1b1b2f'), 0, -0.08, 0.27, Math.PI / 2));
+      g.add(mesh(cyl(0.11, 0.11, 0.04, 20), M('#ffc83d', { roughness: 0.15 }), 0, -0.08, 0.38, Math.PI / 2));
+      g.add(mesh(box(0.1, 0.07, 0.05), M('#2fbf8f'), 0.32, 0.12, 0.2));
+      [-1, 1].forEach(s => {
+        g.add(mesh(sph(0.11, 14, 10), M('#ffffff'), s * 0.2, 0.47, 0, 0, 0, s * -0.25, [1, 2.6, 0.7]));
+        g.add(mesh(sph(0.05, 10, 8), M('#f7b6cb'), s * 0.2, 0.47, 0.06, 0, 0, s * -0.25, [1, 3, 0.5]));
+      });
+    },
     snackpuncher(g) { // burger with eyes
       g.add(mesh(sph(0.5, 24, 12, 0), M('#e9a03b'), 0, 0.12, 0, 0, 0, 0, [1, 0.6, 1]));
       g.add(mesh(cyl(0.52, 0.52, 0.06, 24), M('#7bd389'), 0, -0.02, 0));

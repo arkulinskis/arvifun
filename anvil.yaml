@@ -497,7 +497,7 @@ native_deps:
     <script src="https://prepsto.com/_/theme/widget.js" data-prepsto="ft9sx7p" data-button="false" data-label="Submit feedback" async></script>
     <link rel="stylesheet" href="_/theme/icons.css?v=8f508d76cd">
     <link rel="stylesheet" href="_/theme/app.css?v=eea7f3a7a6">
-    <script src="_/theme/claw3d.js?v=afd334d43b"></script>
+    <script src="_/theme/claw3d.js?v=883f2d26d1"></script>
     <script src="_/theme/app-kit.js?v=7b3000963e"></script>
 package_name: ArviFun
 runtime_options:

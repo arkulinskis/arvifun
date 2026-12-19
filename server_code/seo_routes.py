@@ -15,7 +15,7 @@ except ImportError:  # seo.py imports this file outside Anvil to render previews
 
 SEO = {
  "name": "ArviFun",
- "title": "ArviFun: 27 browser games, creative tools and social apps",
+ "title": "ArviFun: 28 browser games, creative tools and social apps",
  "tagline": "Twenty-seven playful apps. One toy box.",
  "description": "Games, creativity and social apps from one small studio: party games, VR workouts, reels, lyrics, family chores and dinner plans, each at its own address.",
  "keywords": [
@@ -40,7 +40,7 @@ SEO = {
  "category": "GameApplication",
  "audience": "Families, kids with a grown-up, friends looking for a party game, VR owners, makers and creators, and anyone who wants something playful in the browser",
  "about": [
-  "ArviFun is the home of twenty-seven browser apps from one small studio in Montréal, in three sections: Games, Creativity and Social.",
+  "ArviFun is the home of twenty-eight browser apps from one small studio in Montréal, in three sections: Games, Creativity and Social.",
   "Games: City Fun Time rebuilds your real neighbourhood in 3D as a life sim, Busy Bun is an arcade adventure for a little bao bun, Doremi Road is a piano-learning game and QuickyBricks is a silly game of squishy cubes for little kids. Mafia Camp is a video party game for 3 to 10 friends and PhotoHunt turns a birthday into a photo scavenger hunt. Snackpuncher is a VR punching quest, PoundFighter a micro-workout monster game and Subsudo a virtual fight club. Humbeat makes songs from your humming, ToonyLoony and VRtoToon make cartoons, ImgNovella makes visual novels, Campfire is a live campfire and Tai Chi Please is gentle morning tai chi.",
   "Creativity: Reelstuber turns a long video into reels in the browser, VideoBlog Buddy records and edits videos about the apps you build, Hookline is a LinkedIn writing studio and WallTracer pins a picture to your wall in a Quest headset so you can trace it. Make Your Own Clothes drafts made-to-measure sewing patterns, Yabanana is for writing lyrics over beats, OScreenplay takes a half-idea to screenplay pages and Little Hero App makes picture books starring your child.",
   "Social: PerfectCast is for fan-casting new romantasy books, Fun To Plan is a family chore board with brownie points, Plan Friday plans a last-minute weekend dinner party with one link, and Adorable Science is community-written, well-sourced science news.",
@@ -48,7 +48,7 @@ SEO = {
  ],
  "features": [
   "Twenty-seven apps on one wall, each at its own address",
-  "Three sections: fifteen games, eight creativity apps and four social apps",
+  "Three sections: sixteen games, eight creativity apps and four social apps",
   "Short links: arvifun.com/mafia, /city, /fire, /reels, /lyrics, /dinner and more",
   "Games sorted into shelves: play, party, move, make and unwind",
   "Links to the twelve apps with their own domain, from busybun.com to adorablescience.com",

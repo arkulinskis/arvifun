@@ -1,6 +1,6 @@
 """Everything on the ArviFun shelf, in shelf order (the landing's tile wall and app list draw from this).
 
-ArviFun has three sections: Games (fifteen games and toys), Creativity (eight apps for making things) and Social
+ArviFun has three sections: Games (sixteen games and toys), Creativity (eight apps for making things) and Social
 (four apps for doing things with other people). Each one is its own Anvil app. Most live on an arvifun.com subdomain
 (https://<sub>.arvifun.com, where <sub> is the key unless the entry names a "sub"); the rest keep the domain they
 already had (busybun.com, yabanana.com, ...), and ArviFun lists that domain. Short addresses on the hub
@@ -54,6 +54,10 @@ GAMES = [
      "kind": "Photo scavenger hunt",
      "line": "Snap things at home in five minutes; kids scan a QR code and race to find and photograph them.",
      "who": "Birthday parties and rainy days"},
+    {"key": "photobooth", "alias": "booth", "name": "Photobooth", "section": "games", "shelf": "party", "home": None,
+     "kind": "Party photobooth",
+     "line": "Bunny ears that follow your face, strips, GIFs and boomerangs, and a live photo wall for the party.",
+     "who": "Weddings, office parties and birthdays"},
     {"key": "snackpuncher", "alias": "punch", "name": "Snackpuncher", "section": "games", "shelf": "move", "home": None,
      "kind": "VR punching quest",
      "line": "Punch a horde of cartoon fast food across ten lands on Meta Quest. Also plays on screens.",

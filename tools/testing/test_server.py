@@ -148,7 +148,7 @@ assert all(R.SUBS.get(g["key"], g["key"]) == (g.get("sub") or g["key"]) for g in
 assert set(R.SUBS) <= set(R.GAMES) and not any(R.GAMES[k][2] for k in R.SUBS), "SUBS only names subdomain apps"
 assert not any(home and url for _, _, home, url in R.GAMES.values()), "an own-domain app has no .anvil.app fallback"
 assert all(g["section"] in dict(_cat["SECTIONS"]) and g["section"] != "all" for g in _cat["GAMES"]), "every app has a section"
-assert [_cat["count"](s) for s in ("games", "create", "social")] == [15, 8, 4], "15 games, 8 creativity, 4 social apps"
+assert [_cat["count"](s) for s in ("games", "create", "social")] == [16, 8, 4], "16 games, 8 creativity, 4 social apps"
 assert {r["key"] for r in _cat["items"]("play", "games")} <= {r["key"] for r in _cat["items"](section="games")}
 assert len(_cat["items"]()) == len(R.GAMES) and len(_cat["items"](section="social")) == 4
 for key, (alias, name, home, url) in R.GAMES.items():
