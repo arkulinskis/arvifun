@@ -13,7 +13,7 @@ from anvil.js import window
 from . import catalog, state
 
 PAGES = {
-    "landing": (None, "Welcome"),
+    "landing": (None, "28 browser games, creative tools and social apps"),
     "auth": ("guest", "Sign in"),
     "home": ("user", "Games"),
     "profile": ("user", "Your profile"),
