@@ -16,7 +16,7 @@ except ImportError:  # seo.py imports this file outside Anvil to render previews
 SEO = {
  "name": "ArviFun",
  "title": "ArviFun: 28 browser games, creative tools and social apps",
- "tagline": "Twenty-seven playful apps. One toy box.",
+ "tagline": "Twenty-eight playful apps. One toy box.",
  "description": "Games, creativity and social apps from one small studio: party games, VR workouts, reels, lyrics, family chores and dinner plans, each at its own address.",
  "keywords": [
   "free browser games",
@@ -47,7 +47,7 @@ SEO = {
   "Most apps live at their name in front of arvifun.com, for example mafiacamp.arvifun.com, reelstuber.arvifun.com or clothes.arvifun.com, and short links such as arvifun.com/mafia or arvifun.com/reels lead to the right app. Twelve kept their own domain: busybun.com, doremiroad.com, quickybricks.com, poundfighter.com, subsudo.com, toonyloony.com, yabanana.com, oscreenplay.com, littleheroapp.com, funtoplan.com, planfriday.com and adorablescience.com."
  ],
  "features": [
-  "Twenty-seven apps on one wall, each at its own address",
+  "Twenty-eight apps on one wall, each at its own address",
   "Three sections: sixteen games, eight creativity apps and four social apps",
   "Short links: arvifun.com/mafia, /city, /fire, /reels, /lyrics, /dinner and more",
   "Games sorted into shelves: play, party, move, make and unwind",
@@ -74,7 +74,164 @@ SEO = {
  ],
  "free": True,
  "site": "https://arvifun.com",
- "updated": "2026-12-18",
+ "hub_sections": [
+  {
+   "name": "Games",
+   "apps": [
+    [
+     "City Fun Time",
+     "https://cityfuntime.arvifun.com/",
+     "Your real neighbourhood, rebuilt in 3D from the map. Run errands, make friends, fall in love, open businesses and take over the blocks. 150+ missions at real places."
+    ],
+    [
+     "Mafia Camp",
+     "https://mafiacamp.arvifun.com/",
+     "A video party game for 3 to 10 friends: everyone joins one video call in the browser, gets a secret role and plays Mafia (Werewolf) at Camp Moonlake. No accounts."
+    ],
+    [
+     "PhotoHunt",
+     "https://photohunt.arvifun.com/",
+     "Make a photo scavenger hunt in five minutes: snap things at home, kids scan a QR code and race to find and photograph them."
+    ],
+    [
+     "Photobooth",
+     "https://photobooth.arvifun.com/",
+     "A free online photobooth for parties, weddings and work events: face-tracked bunny ears and Santa hats, strips, GIFs, boomerangs and a live photo wall."
+    ],
+    [
+     "Snackpuncher",
+     "https://snackpuncher.arvifun.com/",
+     "A VR punching quest for Meta Quest and WebXR headsets: fight a horde of cartoon fast food across ten lands. Every battle is a workout. No headset? Use your webcam."
+    ],
+    [
+     "Humbeat",
+     "https://humbeat.arvifun.com/",
+     "Make any song in your browser: pick a style from hopecore to heavy metal, record your voice with auto-tune, and hum a melody that becomes any instrument."
+    ],
+    [
+     "VRtoToon",
+     "https://vrtotoon.arvifun.com/",
+     "Make 3D cartoons in your browser: perform every character yourself in a VR headset or with the mouse, direct on your computer, export video or Blender files."
+    ],
+    [
+     "ImgNovella",
+     "https://imgnovella.arvifun.com/",
+     "Make visual novels in your browser: scenes, characters, branching choices and multiple endings. Share a link or export a playable HTML game to sell. No scripting."
+    ],
+    [
+     "Campfire",
+     "https://campfire.arvifun.com/",
+     "A campfire simulated live: fluid-simulated flames, crackles made by chance, logs that char and fall in. Three campsites, a sleep timer, no sign-up."
+    ],
+    [
+     "Tai Chi Please",
+     "https://taichiplease.arvifun.com/",
+     "Gentle morning tai chi in a bamboo forest: guided sessions with a 3D teacher, qigong, lymph self-massage and the 24-step form. Start without signing up."
+    ],
+    [
+     "Busy Bun",
+     "https://busybun.com/",
+     "Play a little bao bun on a culinary journey: run errands for the neighbours, fill your bun, smash pest nests and reach the steamer across 16 worlds and 118 levels."
+    ],
+    [
+     "Doremi Road",
+     "https://doremiroad.com/",
+     "A piano-learning game: play notes, chords and progressions on a MIDI keyboard, computer keys or touch screen, train your ear and conquer the Realm of Harmony."
+    ],
+    [
+     "QuickyBricks",
+     "https://quickybricks.com/",
+     "Roll, doodle and hatch a giggly family of squishy 3D cubes. Hold hands with other players' cubes to make cube babies. A silly browser game to play with a grown-up."
+    ],
+    [
+     "PoundFighter",
+     "https://poundfighter.com/",
+     "Micro workouts for your workday, turned into a monster-collecting game: do reps in bed, at your desk or standing, count them by voice, and capture 36 monsters."
+    ],
+    [
+     "Subsudo",
+     "https://subsudo.com/",
+     "Virtual fight club: record a shadow-boxing round with your phone or laptop camera, send it as a challenge, and climb the global and city rankings."
+    ],
+    [
+     "ToonyLoony",
+     "https://toonyloony.com/",
+     "Build cartoon characters, animate them with joints and sticks, then hold and drag them to record them moving in your own cartoon movie, with voices and music."
+    ]
+   ]
+  },
+  {
+   "name": "Creativity",
+   "apps": [
+    [
+     "Reelstuber",
+     "https://reelstuber.arvifun.com/",
+     "Drop in a long video: Reelstuber finds the best moments, reframes them to 9:16, adds word-by-word captions and exports MP4 reels. Nothing is uploaded."
+    ],
+    [
+     "VideoBlog Buddy",
+     "https://videoblog.arvifun.com/",
+     "Record your screen and camera, edit, and publish YouTube videos, Shorts and Reels about the apps you build. All in the browser; recordings never leave your computer."
+    ],
+    [
+     "Hookline",
+     "https://hookline.arvifun.com/",
+     "A free LinkedIn writing studio: hooks that survive the see-more fold, posts in your own voice, a calm calendar and honest analytics. Optional AI."
+    ],
+    [
+     "WallTracer",
+     "https://walltracer.arvifun.com/",
+     "Pin a picture to your real wall with your Quest headset, put the controllers down and trace it with a pencil. Hide it with one button to check your lines."
+    ],
+    [
+     "Make Your Own Clothes",
+     "https://clothes.arvifun.com/",
+     "Draft made-to-measure sewing patterns, redraw them, sew them in 3D on a mannequin with your measurements, and follow a step-by-step making book."
+    ],
+    [
+     "Yabanana",
+     "https://yabanana.com/",
+     "Write bars, poems and hooks over 12 beats built from song and poetry theory. Rhymes, similes and metaphors on tap; share your lyrics, get reviews and upvotes."
+    ],
+    [
+     "OScreenplay",
+     "https://oscreenplay.com/",
+     "Write the screenplay you keep putting off: story sparks you can remix, characters that react like people, two timelines, structure guides and a proper script editor."
+    ],
+    [
+     "Little Hero App",
+     "https://littleheroapp.com/",
+     "Design a cartoon look-alike of your child, then read, colour, paint or print fairy tales starring them, or write your own. Nineteen stories for ages 3 to 6."
+    ]
+   ]
+  },
+  {
+   "name": "Social",
+   "apps": [
+    [
+     "PerfectCast",
+     "https://perfectcast.arvifun.com/",
+     "Fan-cast the newest romantasy books: every character, your dream celebrity collage, and what the whole fandom picks. Swoon over and comment on other readers' casts."
+    ],
+    [
+     "Fun To Plan",
+     "https://funtoplan.com/",
+     "A shared family board for 2 to 4 people: chores, events and wish lists, family chat, recurring tasks that take turns, and brownie points for getting things done."
+    ],
+    [
+     "Plan Friday",
+     "https://planfriday.com/",
+     "Plan a last-minute weekend dinner party on Friday: send one link, guests pick the day and say what they're bringing, and you lock in the best day. No guest accounts."
+    ],
+    [
+     "Adorable Science",
+     "https://adorablescience.com/",
+     "Fuzzy-hearted, well-sourced science news written by the community. Anyone can write an article; Lab Directors review every one before it is published."
+    ]
+   ]
+  }
+ ],
+ "updated": "2026-12-23",
  "icon": "icon-512.png",
  "colors": {
   "bg": "#fff7ec",
@@ -159,6 +316,8 @@ def llms_txt(o):
     pages = [[g["title"], g["path"]] for g in guides()] + list(s.get("pages") or [])
     if pages:  # more pages worth reading: [title, path]
         out += ["## Pages", ""] + ["- [%s](%s%s)" % (n, o, p) for n, p in pages] + [""]
+    for sec in s.get("hub_sections") or []:
+        out += ["## %s" % sec["name"], ""] + ["- [%s](%s): %s" % (n, u, d) for n, u, d in sec["apps"]] + [""]
     if s.get("same_as"):
         out += ["## %s elsewhere" % s["name"], ""] + ["- %s" % u for u in s["same_as"]] + [""]
     if s.get("keywords"):
@@ -330,9 +489,16 @@ Questions: <a href="mailto:arkvital@outlook.com">arkvital@outlook.com</a>. A sho
        "desc": e(s["description"]), "kw": e(", ".join(s.get("keywords", []))), "o": e(o), "icon": e(s.get("icon", "og-image.png")),
        "ld": _ld(o), "style": _style(), "title": e(s["title"]), "paras": paras, "who": who,
        "dis": ("<p>%s</p>" % e(s["disambiguation"])) if s.get("disambiguation") else "",
-       "guide_block": _guide_list(o) + "\n" if guides() else "",
+       "guide_block": (_guide_list(o) + "\n" if guides() else "") + _apps_list(),
        "feat_block": ("<h2>What you can do</h2><ul>%s</ul>" % feats) if feats else "",
        "faq_block": ("<h2>Questions</h2>%s" % faq) if faq else ""}
+
+
+def _apps_list():
+    """Hub sites only (from portfolio.json): plain links to every app of the hub, so crawlers find them without JavaScript."""
+    e = html.escape
+    return "".join("<h2>%s</h2><ul>%s</ul>\n" % (e(sec["name"]), "".join(
+        '<li><a href="%s">%s</a>: %s</li>' % (e(u), e(n), e(d)) for n, u, d in sec["apps"])) for sec in SEO.get("hub_sections") or [])
 
 
 def _guide_list(o, skip=None):
